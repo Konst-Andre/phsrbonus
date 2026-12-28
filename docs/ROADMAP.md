@@ -2,7 +2,7 @@
 
 [Вхід](../AGENTS.md) · [Карта](PRODUCT.md) · [Рішення](MEMORY.md) · [Архів іконок](design/icons/README.md)
 
-Оновлено 29.12.2026. Власник обрав 49 і погодив випуск 1.0.0 на чинному URL. Цей запис не стверджує, що Pages уже оновився.
+Оновлено 29.12.2026. Власник обрав 49, погодив випуск 1.0.0. Продакшен підтверджено на чинному URL; фізичне приймання та підтвердження HR не підміняємо браузерними тестами.
 
 ## Активний маршрут 1.0.0
 
@@ -14,8 +14,9 @@
 | BRAND-ARCHIVE | ✓ 29.12.2026: архів 60 SVG-сімейств (180 файлів), V, 8 ранніх PNG-дощок; [індекс](design/icons/README.md). Публічні іконки 49: точний SVG, 4 непрозорих PNG, 8/8 decode Chromium/WebKit, безпечне коло maskable 183,4/204,8. |
 | RELEASE-VERSION | 1.0.0+build.33.1, footer v1.0.0; перевірити release.json, meta, SW і manifest. |
 | QA-1, PWA-1 | 16/16 паритет (14 exact, 2 dark blank RMS ≤0,175/255), 76/76 жестів, незалежний A→B 4/4 (включно з GET 503 іконки), 2/2 scoped PWA в Chromium156/WebKit26.5 (36 активів, offline/reload, waiting, one update toast, cache isolation/no-store). 25/25 підтримуваних Python scripts, 8/8 незалежний release UI + unit/math/PWA, 16/16 реальний toast межі; 12/12 + 2 native, 36/36 corner; фізичний XS та smoke після Pages — окремо. |
-| RELEASE-1 | Окрема перевірка стану GitHub Pages після погодженого перенесення work → main. Перевірити фактичний build, manifest, SW, іконки командою `python3 tools/verify-pages.py` з точного checkout (локальний smoke PASS); не вважати запис у docs доказом публікації. |
+| RELEASE-1 | ✓ 29.12.2026: `work` і `main` синхронізовані, [релізний код](https://github.com/Konst-Andre/phsrbonus/commit/6a9ffdf1c86bc021be980539afdc108065fc450b), Pages run 52400767714 успішний. 38/38 exact bytes+MIME; на публічному URL Chrome підтвердив build 33.1, 2079,00 ₴ синтетичного прикладу, 27%, перемикання теми без втрати вводу та очищення. |
 | PWA-UPDATE | ✓ Безпечний A115: перевірка при старті/поверненні/online не частіше ніж раз на 60 с, природна активація після закриття вкладок, одноразовий тост фактичного запуску через scoped cache marker. Без reload/skipWaiting та переносу зарплат. Відкрите лише live idle-оновлення з відновленням scroll за окремим погодженням. [План](PRODUCT.md#автооновлення-lens-cookbook-a115). |
+| HANDOFF-1 | ✓ Незалежний аудит з чистого remote main: 250/250 локальних посилань, 36/36 граф shell, 60 SVG-сімейств/180 SVG, 4 розміри іконки, 0 P0/P1; [AGENTS.md](../AGENTS.md) — точка входу, CLAUDE.md — лише посилання. |
 | DEVICE-1 | Фізичний XS: встановлення обраної 49, reload/offline на чинному хості, safe-area, нативна клавіатура, bounce/pinch, стабільність переходу. Автотести це не замінюють. |
 | HISTORY-1 | Запис бонусів за місяцями на пристрої — майбутня функція; не публікувати й не зберігати зарплату без явного рішення. |
 | ROLLBACK-1 | Зворотний випуск — новий build перевіреного PWA shell. Якщо неминучий legacy rollback — окремо перевірений retirement worker на тому ж sw.js шляху, природна активація й очищення лише власних scope-specific кешів; не сліпий revert/remove SW. [Деталі](PRODUCT.md#автооновлення-lens-cookbook-a115). |

@@ -10,6 +10,8 @@
 
 Постійна гілка `work`, стабільний випуск `main`; незмінна адреса [застосунку](https://konst-andre.github.io/phsrbonus/). Після публікації з тієї ж версії checkout запустіть `python3 tools/verify-pages.py`: read-only звірка точних bytes/hash і MIME публічного shell, не просто номера в підвалі.
 
+**Випущено 29.12.2026:** [релізний код](https://github.com/Konst-Andre/phsrbonus/commit/6a9ffdf1c86bc021be980539afdc108065fc450b), GitHub Pages успішний, 38/38 ресурсів звірено. Для Claude Code є [CLAUDE.md](CLAUDE.md) — посилання на єдиний роутер AGENTS.md, без дублювання правил.
+
 ## Версії
 
 Публічний напис **v1.0.0**, стабільна збірка **1.0.0+build.33.1**. Єдине джерело — [release.json](release.json). Після зміни запустіть `python3 tools/sync-version.py`, перед перевірками — `python3 tools/sync-version.py --check`. Це семантична версія продукту й унікальний ідентифікатор складання; один build не можна повторно використовувати для відмінного shell.
