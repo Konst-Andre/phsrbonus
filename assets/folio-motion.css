@@ -1,0 +1,50 @@
+/* Exact shared petal seam; transform-only blades, closed material underfill. */
+.sol20-prism{
+ --sol20-face:#2d3437;--sol20-side:#10181b;--sol20-mid:#4a4e4e;--sol20-metal:#e8ad65;--sol20-metal-light:#ffdfb6;
+ position:fixed;pointer-events:none;z-index:5200;display:block
+}
+.sol20-prism[data-sol20-to=light]{
+ --sol20-face:#e9e4d8;--sol20-side:#b3a792;--sol20-mid:#f6f3e8;--sol20-metal:#a2672d;--sol20-metal-light:#f8d9af
+}
+.sol20-prism{inset:0;overflow:hidden;contain:layout paint style}
+.sol20-prism-blade{position:absolute;inset:0;display:block;contain:layout paint style;
+ background:linear-gradient(152deg,var(--sol20-side),var(--sol20-face) 40%,var(--sol20-mid) 72%,var(--sol20-metal) 97%,var(--sol20-metal-light));
+}
+.sol20-prism-blade:nth-child(1){clip-path:polygon(0 0,100% 0,50% 50%,0 52%);--dx:-100%;--dy:-100%}
+.sol20-prism-blade:nth-child(2){clip-path:polygon(100% 0,100% 100%,50% 50%,48% 0);--dx:100%;--dy:-100%;background:linear-gradient(212deg,var(--sol20-face),var(--sol20-mid) 70%,var(--sol20-metal) 100%)}
+.sol20-prism-blade:nth-child(3){clip-path:polygon(100% 100%,0 100%,50% 50%,100% 48%);--dx:100%;--dy:100%}
+.sol20-prism-blade:nth-child(4){clip-path:polygon(0 100%,0 0,50% 50%,52% 100%);--dx:-100%;--dy:100%;background:linear-gradient(42deg,var(--sol20-side),var(--sol20-face) 74%,var(--sol20-metal) 100%)}
+.sol20-prism-blade{transform:translate3d(var(--dx),var(--dy),0)}
+.sol20-prism.sol20-playing .sol20-prism-blade{animation:sol20-prism-close 580ms cubic-bezier(.22,.62,.24,1) both}
+.sol20-prism.sol20-opening .sol20-prism-blade{animation:sol20-prism-open 870ms cubic-bezier(.32,.04,.15,1) both}
+@keyframes sol20-prism-close{from{transform:translate3d(var(--dx),var(--dy),0)}to{transform:translate3d(0,0,0)}}
+@keyframes sol20-prism-open{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx),var(--dy),0)}}
+@media (prefers-reduced-motion:reduce),(forced-colors:active){.sol20-prism{display:none}}
+@media(pointer:coarse) and (max-width:500px){
+ :root:not([data-xs-corner]) body::before,:root:not([data-xs-corner]) body::after{background:var(--sol20-mask,var(--plane))}
+}
+.sol20-prism[data-r22-shutter]{
+  --r-umbra:#22292b;--r-face:#414a4b;--r-high:#555e5d;
+  --r-seam:#313a3b;--r-ember:#986c47;--r-glass:#817261;--r-glint:#ac997d
+}
+.sol20-prism[data-r22-shutter][data-sol20-to=light]{
+  --r-umbra:#c6bcae;--r-face:#dfd8cb;--r-high:#f6f2e7;
+  --r-seam:#cfc5b6;--r-ember:#caa179;--r-glass:#ad9e89;--r-glint:#f3ecdb
+}
+[data-r22-shutter=satin]>.sol20-prism-blade:nth-child(1){
+
+  background:linear-gradient(140deg,var(--r-high),var(--r-face) 77%,var(--r-seam))}
+[data-r22-shutter=satin]>.sol20-prism-blade:nth-child(2){
+
+  background:linear-gradient(244deg,var(--r-face),var(--r-umbra) 83%)}
+[data-r22-shutter=satin]>.sol20-prism-blade:nth-child(3){
+
+  background:radial-gradient(ellipse at 65% 105%,var(--r-ember),var(--r-face) 60%,var(--r-seam))}
+[data-r22-shutter=satin]>.sol20-prism-blade:nth-child(4){
+
+  background:linear-gradient(27deg,var(--r-seam),var(--r-face) 76%,var(--r-high))}
+.sol20-prism[data-r22-shutter=satin][data-r24-seam=petal]>.sol20-prism-blade:nth-child(1){clip-path:polygon(0% 0%,100% 0%,100% 18%,97.037% 18.802%,94.143% 19.98%,91.314% 21.487%,88.544% 23.28%,85.828% 25.312%,83.161% 27.54%,80.537% 29.917%,77.952% 32.4%,75.4% 34.943%,72.875% 37.5%,70.373% 40.028%,67.888% 42.48%,65.415% 44.812%,62.949% 46.98%,60.484% 48.938%,58.016% 50.64%,55.539% 52.042%,53.047% 53.1%,50.536% 53.768%,48% 54%,45.507% 53.977%,43.119% 53.904%,40.819% 53.777%,38.592% 53.592%,36.422% 53.344%,34.293% 53.028%,32.19% 52.64%,30.096% 52.176%,27.996% 51.631%,25.875% 51%,23.716% 50.279%,21.504% 49.464%,19.223% 48.55%,16.857% 47.532%,14.391% 46.406%,11.808% 45.168%,9.093% 43.813%,6.231% 42.336%,3.205% 40.733%,0% 39%);}
+.sol20-prism[data-r22-shutter=satin][data-r24-seam=petal]>.sol20-prism-blade:nth-child(2){clip-path:polygon(100% 100%,84% 100%,83.725% 95.605%,83.208% 91.422%,82.463% 87.452%,81.504% 83.696%,80.344% 80.156%,78.996% 76.834%,77.474% 73.731%,75.792% 70.848%,73.963% 68.187%,72% 65.75%,69.917% 63.538%,67.728% 61.552%,65.446% 59.794%,63.084% 58.266%,60.656% 56.969%,58.176% 55.904%,55.657% 55.073%,53.112% 54.478%,50.555% 54.12%,48% 54%,50.536% 53.768%,53.047% 53.1%,55.539% 52.042%,58.016% 50.64%,60.484% 48.938%,62.949% 46.98%,65.415% 44.812%,67.888% 42.48%,70.373% 40.028%,72.875% 37.5%,75.4% 34.943%,77.952% 32.4%,80.537% 29.917%,83.161% 27.54%,85.828% 25.312%,88.544% 23.28%,91.314% 21.487%,94.143% 19.98%,97.037% 18.802%,100% 18%);}
+.sol20-prism[data-r22-shutter=satin][data-r24-seam=petal]>.sol20-prism-blade:nth-child(3){clip-path:polygon(0% 100%,0% 81%,1.851% 80.804%,3.801% 80.244%,5.842% 79.36%,7.968% 78.192%,10.172% 76.781%,12.447% 75.168%,14.787% 73.393%,17.184% 71.496%,19.632% 69.518%,22.125% 67.5%,24.655% 65.482%,27.216% 63.504%,29.801% 61.607%,32.403% 59.832%,35.016% 58.219%,37.632% 56.808%,40.245% 55.64%,42.849% 54.756%,45.436% 54.196%,48% 54%,50.555% 54.12%,53.112% 54.478%,55.657% 55.073%,58.176% 55.904%,60.656% 56.969%,63.084% 58.266%,65.446% 59.794%,67.728% 61.552%,69.917% 63.538%,72% 65.75%,73.963% 68.187%,75.792% 70.848%,77.474% 73.731%,78.996% 76.834%,80.344% 80.156%,81.504% 83.696%,82.463% 87.452%,83.208% 91.422%,83.725% 95.605%,84% 100%);}
+.sol20-prism[data-r22-shutter=satin][data-r24-seam=petal]>.sol20-prism-blade:nth-child(4){clip-path:polygon(0% 39%,3.205% 40.733%,6.231% 42.336%,9.093% 43.813%,11.808% 45.168%,14.391% 46.406%,16.857% 47.532%,19.223% 48.55%,21.504% 49.464%,23.716% 50.279%,25.875% 51%,27.996% 51.631%,30.096% 52.176%,32.19% 52.64%,34.293% 53.028%,36.422% 53.344%,38.592% 53.592%,40.819% 53.777%,43.119% 53.904%,45.507% 53.977%,48% 54%,45.436% 54.196%,42.849% 54.756%,40.245% 55.64%,37.632% 56.808%,35.016% 58.219%,32.403% 59.832%,29.801% 61.607%,27.216% 63.504%,24.655% 65.482%,22.125% 67.5%,19.632% 69.518%,17.184% 71.496%,14.787% 73.393%,12.447% 75.168%,10.172% 76.781%,7.968% 78.192%,5.842% 79.36%,3.801% 80.244%,1.851% 80.804%,0% 81%);}
+.sol20-prism[data-r24-seam][data-r24-closed]:not(.sol20-opening){background-color:var(--r-face)}

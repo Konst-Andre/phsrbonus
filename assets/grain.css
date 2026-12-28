@@ -1,0 +1,19 @@
+/* Approved R16 micro-materials at 20%: film in daylight, ceramic in graphite.
+   Single root canvas; the existing 7px XS local mask remains the exact plane.
+   No edge taper, fixed wallpaper, content overlay, filter or extra layer. */
+@supports (color:color-mix(in srgb,black 80%,transparent)) {
+  :root {
+    --grain-image:url("./grain-film-light.png");
+    --grain-wash:color-mix(in srgb,var(--plane) 80%,transparent);
+    background-color:var(--plane);
+    background-image:linear-gradient(var(--grain-wash),var(--grain-wash)),var(--grain-image);
+    background-repeat:no-repeat,repeat;
+    background-size:100% 100%,384px 384px;
+    background-position:0 0;
+    background-attachment:scroll;
+  }
+  :root.dark {--grain-image:url("./grain-ceramic-dark.png")}
+}
+@media(forced-colors:active) {
+  :root {background-image:none}
+}

@@ -1,0 +1,124 @@
+.nixie-transient { pointer-events:none; opacity:0; }
+@media (prefers-reduced-motion:reduce) {
+  .nixie-transient { display:none!important; }
+}
+
+/* Ionized gas glows near the selected cathode. The cool woven anode reflects
+   some of that light. It is not a second emitter or a solid illuminated panel. */
+:root{
+ --mesh-metal:#ffcf8f;--mesh-base:.34;--mesh-lens:.14;--mesh-flash:.67;--mesh-lens-flash:.54;
+ --gas-scatter:#fa6c18;--gas-hot-wire:#ff9541;--gas-density:.74;--nix-wire:#fff0c3;
+ --nix-reflect:#fff2d0;--stamp:#65523f;--stamp-cut:#faf3de;--pin-lit:#925624;
+}
+:root[data-theme="dark"]{
+ --mesh-metal:#d9b995;--mesh-base:.29;--mesh-lens:.12;--mesh-flash:.58;--mesh-lens-flash:.46;
+ --gas-scatter:#ed6017;--gas-hot-wire:#ff8d40;--gas-density:.55;--nix-wire:#ffe8b5;
+ --nix-reflect:#ffdcad;--stamp:#ccc0ac;--stamp-cut:#353331;--pin-lit:#edaa72;
+}
+.mesh-reflection{opacity:var(--mesh-flash)}
+.lens .mesh-reflection{opacity:var(--mesh-lens-flash)}
+.lenses li[data-active="false"] .lens-mesh{opacity:.065}
+.readout .hardware-mark{flex:0 0 auto;display:block;line-height:0;position:relative;padding:0;align-self:flex-end}
+.readout .hardware-mark svg{display:block;width:100%;height:100%}
+.readout .comma.hardware-mark{width:7px;height:11px;margin:0 -1px 7px}
+.readout .unit.hardware-mark{width:15px;height:18px;margin:0 0 5px}
+.hardware-mark .mark-groove{stroke:var(--stamp-cut);stroke-width:2.4}
+.hardware-mark .mark-metal{stroke:var(--stamp);stroke-width:1.64}
+.comma.hardware-mark .mark-metal{stroke-width:2.15}
+.comma.hardware-mark.lit .mark-metal{stroke:var(--pin-lit)}
+
+/* Station identity and geometry never change. A local filament fades; there
+   is no moving highlight between adjacent stations. */
+.lenses li[data-active="true"]{
+ --lens-face-a:#66503d;--lens-face-b:#332921;--lens-seat:#c68e52;
+ --lens-tick:#d99345;--lens-tick-width:1.5;
+}
+.lens-filament-halo{opacity:0}
+.lenses li[data-active="true"] .lens-filament-halo{opacity:.85}
+.lenses li[data-active="true"] .lens-filament{stroke:#ffe1ad;stroke-width:2.4}
+@media(prefers-reduced-motion:no-preference){
+ .lens-filament-halo{transition:opacity .27s ease-in-out}
+}
+
+
+/* B: a real zero-rate station is selected, but is not an earned-bonus lamp.
+   Keep its amber material and hardware legibility without a hot cathode. */
+:root .lenses li[data-tier="0"][data-active="true"] {
+  --lens-face-a:#5b5043;--lens-face-b:#3b332c;--lens-seat:#a08a73;
+  --lens-tick:#b39a7e;--lens-tick-width:1.1;
+}
+:root.dark .lenses li[data-tier="0"][data-active="true"] {
+  --lens-face-a:#554a3e;--lens-face-b:#312a25;--lens-seat:#8e7c6a;
+  --lens-tick:#9e866e;
+}
+:root .lenses li[data-tier="0"][data-active="true"] .lens-filament {stroke:#d7b99f;stroke-width:2.15}
+:root.dark .lenses li[data-tier="0"][data-active="true"] .lens-filament {stroke:#d4b194}
+:root .lenses li[data-tier="0"][data-active="true"] .lens-filament-halo {opacity:.20}
+:root .lenses li[data-tier="0"][data-active="true"] .lens-ceramic-ticks {stroke:var(--lens-tick);stroke-opacity:.72}
+:root .lenses li[data-tier="0"][data-active="true"] .lens-glass-seat {stroke:var(--lens-seat)}
+:root .lenses li[data-tier="0"][data-active="true"] .lens .lens-unit {stroke:#cfaf92}
+:root .lenses li[data-tier="0"][data-active="true"]::before {
+  box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi);
+}
+
+/* Genuine dormant cathodes in the MAIN instrument during editing. The
+   miniature is outside #net and deliberately retains the real warm output. */
+:root {--cold-wire:#9b9588}
+:root.dark {--cold-wire:#a39e94}
+.tube-cold-wire {opacity:0}
+:root[data-optical-editing] #net :is(.tube-live-gas,.tube-live-halo,.tube-live-edge,.tube-live-core),
+#net .tube[data-ignition-pending] :is(.tube-live-gas,.tube-live-halo,.tube-live-edge,.tube-live-core) {opacity:0}
+:root[data-optical-editing] #net .tube-cold-wire,
+#net .tube[data-ignition-pending] .tube-cold-wire {opacity:.84}
+/* Keep the glass, ceramic ring, engravings and selected station identity.
+   Only the positive station's wire and gas become cold. Zero retains B. */
+:root[data-optical-editing] #lenses li[data-active="true"]:not([data-tier="0"]) .lens-filament-halo,
+#lenses .lens[data-ignition-pending] .lens-filament-halo {opacity:0;transition:none}
+:root[data-optical-editing] #lenses li[data-active="true"]:not([data-tier="0"]) .lens-filament,
+#lenses .lens[data-ignition-pending] .lens-filament {stroke:var(--cold-wire);stroke-width:1.95}
+:root[data-optical-editing] #net .comma.hardware-mark.lit .mark-metal {stroke:var(--stamp)}
+
+#lenses .lens[data-igniting] .lens-filament-halo {transition:none}
+:root[data-optical-editing] #lenses li[data-active="true"]:not([data-tier="0"])::before,
+#lenses li:has(.lens[data-ignition-pending])::before {
+  box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi);
+}
+
+/* R14/R15: real readout figures stay readable and live while editing.
+   Their etched glyphs and the contained warm gas share one optical phase. */
+:root {--indicator-cold:#555952;--indicator-heat:rgb(145,79,36)}
+:root.dark {--indicator-cold:#b9bdb5;--indicator-heat:rgb(253,211,166)}
+:root[data-optical-editing] .instrument-indicators .indicator dd,
+.instrument-indicators .indicator dd[data-ignition-pending] {
+  color:var(--indicator-cold);text-shadow:none;
+}
+
+
+/* The previous warm cast cue is restored as a confined, feathered volume
+   beneath both text lines. Three opacity-only layers; no blur/filter or
+   animated ceramic shadow. Even the far edges receive a gentle tint. */
+:root{
+  --indicator-gas-core:rgba(255,187,117,.80);
+  --indicator-gas-mid:rgba(255,204,145,.64);
+  --indicator-gas-edge:rgba(255,218,169,.30);
+  --indicator-gas-rim:rgba(175,110,57,.30);
+}
+:root.dark{
+  --indicator-gas-core:rgba(232,128,70,.66);
+  --indicator-gas-mid:rgba(217,123,69,.47);
+  --indicator-gas-edge:rgba(208,119,72,.23);
+  --indicator-gas-rim:rgba(236,178,119,.30);
+}
+.instrument-indicators .indicator-gas{
+  position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  z-index:1;opacity:0;
+  background:radial-gradient(ellipse at 46% 65%,var(--indicator-gas-core),var(--indicator-gas-mid) 48%,var(--indicator-gas-edge) 100%);
+  box-shadow:inset 0 0 0 1px var(--indicator-gas-rim);
+}
+.instrument-indicators .indicator:has(>.indicator-gas){isolation:isolate}
+.instrument-indicators .indicator:has(>.indicator-gas)>:is(dt,dd){
+  position:relative;z-index:2;
+}
+@media(prefers-reduced-motion:reduce){
+  .instrument-indicators .indicator-gas{display:none!important}
+}

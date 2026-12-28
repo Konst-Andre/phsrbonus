@@ -1,1 +1,5 @@
 /.cache/phsr-ui/
+
+# Generated Python bytecode and local QA output
+__pycache__/
+*.py[cod]

@@ -11,7 +11,7 @@ export const BONUS_TIERS = Object.freeze([
   Object.freeze({ tier: 100, rate: 15 }),
 ]);
 
-const limits = { salary: 1_000_000_000n, tax: 100n, otc: 999n, iw: 999n };
+const limits = { salary: 1_000_000_000n, tax: 100n, otc: 100n, iw: 100n };
 const numericSyntax = /^(\d+|\d{1,3}(?: \d{3})+)(?:[.,](\d+))?$/;
 const moneyFormatter = new Intl.NumberFormat('uk-UA', {
   minimumFractionDigits: 2,
@@ -43,7 +43,7 @@ function lineRate(value) {
   if (!value) return null;
   const rule = BONUS_TIERS.findLast(({ tier }) => value.units >= BigInt(tier) * value.denom);
   return {
-    // The original input supplies the factual display, even above 100%.
+    // The original validated input supplies the factual display (0–100%).
     performance: Number(value.text),
     rate: rule.rate,
     tier: rule.tier,

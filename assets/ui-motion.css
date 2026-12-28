@@ -1,0 +1,71 @@
+/* Touch feedback belongs to the shaped button or the rounded field ring, not
+   to the browser's rectangular tap overlay. Native text editing remains enabled. */
+:where(a[href], button, label, input) {-webkit-tap-highlight-color:transparent}
+
+/* Decorative, transient material cues. No resting layout/palette changes. */
+:root {
+  --ui-clear-tint: #fff2dd;
+  --ui-clear-rim: transparent;
+  --ui-ready-tint: #ffcd91;
+  --ui-ready-rim: #af6e395e;
+  --ui-zero-tint: #f8faf3;
+  --ui-zero-rim: #6d787a66;
+  --ui-error-tint: #eaaa9d;
+  --ui-error-rim: #9b4f3db3;
+}
+:root.dark {
+  --ui-clear-tint: #ffb779;
+  --ui-clear-rim: transparent;
+  --ui-ready-tint: #e88046;
+  --ui-ready-rim: #ecb27785;
+  --ui-zero-tint: #91a2ad;
+  --ui-zero-rim: #a4b9c47a;
+  --ui-error-tint: #b95f50;
+  --ui-error-rim: #ef9b89ba;
+}
+
+.ui-motion-sr {
+  position: absolute;
+  block-size: 1px;
+  inline-size: 1px;
+  overflow: hidden;
+  margin:0; padding:0; border:0;
+  clip:rect(0,0,0,0);
+  white-space: nowrap;
+}
+.ui-motion-effect {
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(132deg, var(--ui-tint) -8%, transparent 68%);
+  box-shadow: inset 0 0 0 1px var(--ui-rim);
+  z-index: 2;
+}
+.ui-motion-effect[data-cue="clear"] {
+  --ui-tint: var(--ui-clear-tint);
+  --ui-rim: var(--ui-clear-rim);
+}
+.ui-motion-effect[data-cue="ready"] {
+  --ui-tint: var(--ui-ready-tint);
+  --ui-rim: var(--ui-ready-rim);
+}
+.ui-motion-effect[data-cue="zero"] {
+  --ui-tint: var(--ui-zero-tint);
+  --ui-rim: var(--ui-zero-rim);
+}
+.ui-motion-effect[data-cue="invalid"] {
+  --ui-tint: var(--ui-error-tint);
+  --ui-rim: var(--ui-error-rim);
+}
+.ui-motion-effect[data-ui-variant="pulse"] {
+  background: radial-gradient(ellipse at 50% 100%, var(--ui-tint) 0%, transparent 77%);
+  box-shadow: inset 0 0 0 2px var(--ui-rim);
+}
+.ui-motion-effect[data-ui-variant="glaze"] {
+  background: linear-gradient(116deg, transparent 20%, var(--ui-tint) 50%, transparent 80%);
+  background-size: 220% 100%;
+  box-shadow: inset 0 0 0 1px var(--ui-rim);
+}
+@media(prefers-reduced-motion:reduce){.ui-motion-effect{display:none!important}}

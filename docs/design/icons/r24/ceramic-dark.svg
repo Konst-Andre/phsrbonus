@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Pharma Bonus">
+<defs>
+ <linearGradient id="surface" x1=".05" y1=".02" x2=".87" y2="1"><stop stop-color="#eee7d4"/><stop offset=".25" stop-color="#c9c2b2"/><stop offset=".74" stop-color="#9a9f97"/><stop offset="1" stop-color="#6a7571"/></linearGradient>
+ <radialGradient id="facing" cx=".37" cy=".15" r=".87"><stop stop-color="#eee7d4" stop-opacity=".72"/><stop offset=".52" stop-color="#c9c2b2" stop-opacity=".05"/><stop offset="1" stop-color="#6a7571" stop-opacity=".44"/></radialGradient>
+ <radialGradient id="warm" cx=".48" cy=".58" r=".46"><stop stop-color="#cf9a5b" stop-opacity=".14"/><stop offset=".6" stop-color="#cf9a5b" stop-opacity=".09"/><stop offset="1" stop-color="#cf9a5b" stop-opacity="0"/></radialGradient>
+ <radialGradient id="sheen" cx=".18" cy=".04" r=".71"><stop stop-color="#eee7d4" stop-opacity=".67"/><stop offset=".32" stop-color="#eee7d4" stop-opacity=".09"/><stop offset=".8" stop-color="#eee7d4" stop-opacity="0"/></radialGradient>
+ <radialGradient id="edgeFace" cx=".53" cy=".47" r=".71"><stop offset=".48" stop-color="#6a7571" stop-opacity="0"/><stop offset=".83" stop-color="#6a7571" stop-opacity=".13"/><stop offset=".95" stop-color="#eee7d4" stop-opacity=".20"/><stop offset="1" stop-color="#6a7571" stop-opacity=".12"/></radialGradient>
+ <linearGradient id="amber" x1=".12" y1=".05" x2=".88" y2=".92"><stop stop-color="#dda65f"/><stop offset=".25" stop-color="#dda65f"/><stop offset=".6" stop-color="#995d32"/><stop offset="1" stop-color="#6f492f"/></linearGradient>
+ <linearGradient id="side" x1=".16" y1="0" x2=".73" y2="1"><stop stop-color="#ffe9bc" stop-opacity=".8"/><stop offset=".42" stop-color="#cf9a5b" stop-opacity=".32"/><stop offset=".73" stop-color="#6f492f" stop-opacity=".9"/><stop offset="1" stop-color="#995d32" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="faceGlass" x1=".07" y1="0" x2=".85" y2="1"><stop stop-color="#eee7d4" stop-opacity=".17"/><stop offset=".35" stop-color="#eee7d4" stop-opacity="0"/><stop offset=".85" stop-color="#cf9a5b" stop-opacity=".09"/><stop offset="1" stop-color="#6a7571" stop-opacity=".07"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+ <filter id="contact" x="-25%" y="-25%" width="150%" height="165%"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="glint"><feGaussianBlur stdDeviation="23"/></filter>
+ <pattern id="mesh" width="38" height="32.9" patternUnits="userSpaceOnUse"><path d="M0 0L19 10.97L38 0M19 10.97V32.9M0 32.9L19 21.93L38 32.9" fill="none" stroke="#eee7d4" stroke-width="1.1" opacity=".10"/></pattern>
+ <radialGradient id="meshMask"><stop stop-color="white"/><stop offset=".64" stop-color="white" stop-opacity=".62"/><stop offset="1" stop-color="black" stop-opacity="0"/></radialGradient>
+ <mask id="meshClip"><ellipse cx="256" cy="250" rx="240" ry="236" fill="url(#meshMask)"/></mask>
+ <clipPath id="markClip"><path d="M145 381Q128 381 128 364V137Q128 119 146 119H263Q376 119 383 217Q390 307 286 322H205V364Q205 381 188 381ZM260 167H226V200H193V234H226V267H260V234H293V200H260Z" fill-rule="evenodd"/></clipPath>
+</defs>
+<path d="M0 0H512V512H0Z" fill="url(#surface)"/><path d="M0 0H512V512H0Z" fill="url(#facing)"/>
+
+<path d="M0 0H512V512H0Z" fill="url(#warm)"/>
+<path d="M0 0H512V512H0Z" fill="url(#sheen)"/><path d="M0 0H512V512H0Z" fill="url(#edgeFace)"/>
+<path d="M-30 203C5 60 118-12 276-19C141 22 71 96-30 203Z" fill="#eee7d4" opacity=".46" filter="url(#glint)"/>
+<path d="M550 300C505 441 389 523 248 540C390 473 477 388 550 300Z" fill="#c9c2b2" opacity=".42" filter="url(#glint)"/>
+<g transform="translate(256 256) scale(1.13) translate(-256 -256)">
+<path d="M145 381Q128 381 128 364V137Q128 119 146 119H263Q376 119 383 217Q390 307 286 322H205V364Q205 381 188 381ZM260 167H226V200H193V234H226V267H260V234H293V200H260Z" fill-rule="evenodd" fill="#6a7571" transform="translate(0 9)" opacity=".47" filter="url(#contact)"/>
+
+<path d="M145 381Q128 381 128 364V137Q128 119 146 119H263Q376 119 383 217Q390 307 286 322H205V364Q205 381 188 381ZM260 167H226V200H193V234H226V267H260V234H293V200H260Z" fill-rule="evenodd" fill="#6f492f" transform="translate(0 6)" opacity=".97"/>
+<path d="M145 381Q128 381 128 364V137Q128 119 146 119H263Q376 119 383 217Q390 307 286 322H205V364Q205 381 188 381ZM260 167H226V200H193V234H226V267H260V234H293V200H260Z" fill-rule="evenodd" fill="url(#amber)" stroke="url(#side)" stroke-width="2.35" stroke-linejoin="round"/>
+<g clip-path="url(#markClip)"><path d="M80 105Q224 75 400 153L400 173Q246 122 80 158Z" fill="#ffe9bc" opacity=".38" filter="url(#soft)"/></g>
+</g>
+<path d="M0 0H512V512H0Z" fill="url(#faceGlass)"/>
+</svg>

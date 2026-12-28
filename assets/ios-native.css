@@ -1,0 +1,182 @@
+/* Lens Cookbook A10/A23/A24. This is a scrolling document, not a fixed sheet. */
+html {
+  background-color:var(--plane);
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  overflow-x:clip;
+  /* iOS owns vertical rubber-band scrolling. Do not turn off its spring. */
+  overscroll-behavior-x:none;
+  overscroll-behavior-y:auto;
+}
+/* Scrollbar track, not content: on scrollable WebKit the corner pixel follows
+   track color exactly. Keep the thumb and native vertical elastic scroll.
+   Older touch WebKit cannot color the native track, so hide only its indicator
+   (never the scrolling document or the gesture). Physical XS remains the gate. */
+@media (hover:none) and (pointer:coarse) {
+  html { scrollbar-color:var(--sub) transparent; }
+  @supports not (scrollbar-color: red transparent) {
+    html { scrollbar-width:none; }
+    html::-webkit-scrollbar {display:none;width:0;height:0}
+  }
+}
+body {
+  min-height:100svh;
+  padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px);
+}
+.shell {
+  padding-top:max(14px,env(safe-area-inset-top,0px));
+  padding-bottom:max(18px,env(safe-area-inset-bottom,0px));
+}
+/* Native mobile appliance: static page text is not a copy surface. The
+   genuine editor and normal link actions retain their platform behavior. */
+html,body,:where(body *) { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+:where(a[href]) { -webkit-touch-callout:default }
+@media (hover:none) and (pointer:coarse) {
+  /* Cookbook A24: don't put touch-action on html/body or on an ancestor of
+     editable controls; WebKit may break caret/selection behavior. Static
+     panels can advertise vertical panning without pinch or double-tap zoom. */
+  .dock,.hero,.scale,.app-foot,.portrait-hint {touch-action:pan-y}
+}
+
+.input-row input {
+  /* Keep #38's 19/18px artwork, and never shrink a real editor under 16 CSS px. */
+  font-size:max(16px,1.1875rem);
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+@media(max-width:345px){.input-row input{font-size:max(16px,1.125rem)}}
+button,label {touch-action:manipulation}
+button {-webkit-tap-highlight-color:transparent}
+.portrait-hint {display:none}
+/* The width floor is intentional: 375×330 above a portrait keyboard is NOT rotation. */
+@media(orientation:landscape) and (min-width:520px) and (max-height:500px) and (hover:none) {
+  .shell { display:none }
+  .portrait-hint {
+    display:grid;min-height:100svh;align-content:center;justify-items:center;gap:.6rem;
+    text-align:center;padding:max(16px,env(safe-area-inset-top)) 20px max(16px,env(safe-area-inset-bottom));
+  }
+  .portrait-hint svg {color:var(--sub)}
+  .portrait-hint h2 {font-size:1.2rem}
+  .portrait-hint p {margin:0;color:var(--sub)}
+}
+
+/* The root owns the entire canvas, including the exposed iOS overscroll edge.
+   Keep the paint identical to the theme meta; no moving wallpaper or fixed overlay. */
+:root {
+  --inset-top:env(safe-area-inset-top,0px);
+  --inset-bottom:env(safe-area-inset-bottom,0px);
+  --dock-gutter:15px;
+  --dock-headroom:calc(var(--inset-top) + 14px);
+  --folio-height:52px;
+  --footer-clear:var(--inset-bottom);
+  background:var(--plane);
+  scroll-padding-block:calc(var(--dock-headroom) + var(--folio-height) + 6px) 12px;
+}
+body {display:flex;flex-direction:column;background:transparent;min-height:100svh}
+.shell {padding-top:calc(var(--dock-headroom) + var(--folio-height));padding-bottom:0}
+@media(max-width:345px){:root{--dock-gutter:12px}}
+/* The document is the only scroller. Keep the header out of its layout so
+   both the last panel and footer can pass beneath a stationary Folio. */
+.shell > header.dock {
+  position:fixed;z-index:5;
+  top:var(--dock-headroom);
+  inset-inline:0; margin-inline:auto;
+  width:min(calc(100% - 2 * var(--dock-gutter) - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),calc(420px - 2 * var(--dock-gutter)));
+  transform:none;
+}
+@media(display-mode:standalone) {
+  /* A55 addressed a fixed-height html. This natural-height root has no such
+     lock: count the top safe area once in the dock, not again in root height. */
+  body {min-height:100svh}
+  :root {--footer-clear:max(18px,var(--inset-bottom))}
+}
+/* One mini instrument, in the calculation's own stable header. Folio always
+   retains its brand; scroll and viewport pan never relocate the miniature. */
+.edit-readout {display:none;opacity:0}
+.form-head {position:relative}
+.form-head #fields-title {
+  position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);
+  white-space:nowrap;margin:-1px;padding:0;border:0;
+}
+.form-head #clear {margin-inline-start:auto}
+:root[data-mini-slot="form"] .form-head .edit-readout {
+  display:flex;align-items:center;justify-content:flex-start;position:absolute;
+  inset-inline:clamp(0px,calc(27vw - 86.4px),16px) 49px;top:50%;height:42px;margin-top:-21px;min-width:0;
+  pointer-events:none;font:500 9px/1 var(--phsr-lettering,Plex),sans-serif;
+  color:var(--sub);letter-spacing:.015em;
+}
+.edit-readout .mini-tubes {
+  display:flex;align-items:flex-end;gap:2px;min-width:0;height:40px;
+  --mini-height:40px;
+}
+.form-head .edit-readout .mini-tubes {--mini-height:36px;height:36px}
+.edit-readout .socket {flex:0 1 calc(var(--mini-height) * .4444);min-width:0}
+.edit-readout .socket-mini {flex-basis:calc(var(--mini-height) * .375)}
+.edit-readout .socket svg {filter:none}
+.edit-readout .socket::after {height:3px;bottom:-1px;box-shadow:none}
+.edit-readout .hardware-mark {flex:0 0 auto;align-self:flex-end;display:block;height:12px;width:10px;margin:0 0 3px;line-height:0}
+.edit-readout .comma.hardware-mark {width:6px;height:9px}
+.edit-readout .comma .mark-metal {stroke-width:2.5}
+.edit-readout .hardware-mark svg {width:100%;height:100%}
+.edit-readout .numeric {
+  margin:0;align-self:center;white-space:nowrap;font:400 clamp(16px,5vw,21px)/1 NixieWire,PlexMono,monospace;
+}
+.edit-readout .mini-tubes .nixie-transient {display:none}
+.app-foot {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:min(100%,420px);margin:auto auto 0;padding:6px 18px calc(8px + var(--footer-clear));
+  font:400 .8125rem/1.25 Plex,sans-serif;color:var(--sub);
+  -webkit-user-select:none;user-select:none;
+}
+.maker {
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  color:inherit;text-decoration:none;touch-action:manipulation;border-radius:8px;
+}
+.maker svg {flex:none;filter:drop-shadow(0 1px 0 var(--hi))}
+.maker:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.maker:active {color:var(--text)}
+.build-id {white-space:nowrap;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+@media(orientation:landscape) and (min-width:520px) and (max-height:500px) and (hover:none) {
+  .app-foot {display:none}
+}
+
+/* Small standalone phones: take air out of gaps, not optical controls, field
+   type, or the credit's touch target. Tall / browser browsing stay unchanged. */
+@media (display-mode:standalone) and (max-width:420px) and (min-height:650px) and (max-height:820px) {
+ :root {--dock-headroom:calc(var(--inset-top) + 8px)}
+ .shell > .hero {margin-block:10px;padding-bottom:11px}
+ .app-foot {padding-top:0}
+}
+
+/* R13 XS experiment: the observed ~4×5 CSS px black sliver is at the
+   document origin during rubber-band and at (0,0) when resting. Its
+   underlying WebKit/iOS cause remains unproved. Cover only those two
+   coordinates with 7px of the actual solid canvas color, not a strip,
+   clipping layer, transform or scroll container. Diagnostic B/C are
+   deliberately unmasked. A compositor artifact above DOM may persist. */
+@media (pointer:coarse) and (max-width:500px) {
+  :root:not([data-xs-corner]) body::before,
+  :root:not([data-xs-corner]) body::after {
+    content:"";
+    width:7px;
+    height:7px;
+    left:0;
+    top:0;
+    z-index:100;
+    background:var(--plane);
+    pointer-events:none;
+  }
+  :root:not([data-xs-corner]) body::before {position:absolute}
+  :root:not([data-xs-corner]) body::after {position:fixed}
+}
+
+/* A legible warm selection where the engine honors ::selection. On iOS
+   builds that use native caret color instead, keep the existing caret and
+   selection UI untouched. Never intercept paste/copy of editor values. */
+:root {--field-selection:#f6d7ad;--field-selection-ink:#412810}
+:root.dark {--field-selection:#7e4b2b;--field-selection-ink:#fff4e1}
+@media not (forced-colors:active) {
+  .input-row input::selection {
+    background-color:var(--field-selection);
+    color:var(--field-selection-ink);
+  }
+}

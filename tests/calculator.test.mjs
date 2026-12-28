@@ -18,8 +18,8 @@ for (const [performance, tier, rate] of [
   ['99.99', 98, 12],
   ['99.9999999999999999999', 98, 12],
   ['100', 100, 15],
-  ['101', 100, 15],
-  ['999', 100, 15],
+  ['100,00', 100, 15],
+  ['100.0000000000000000000', 100, 15],
 ]) {
   test(`threshold ${performance} → tier ${tier}, rate ${rate}`, () => {
     const value = calc({ otc: performance, iw: performance });
@@ -49,17 +49,17 @@ test('independent OTC and IW: 12% + 15% and 23% withholding', () => {
 });
 
 test('one eligible line is not averaged across both lines', () => {
-  const result = calc({ otc: '0', iw: '105' });
-  assert.equal(result.lines.iw.performance, 105);
+  const result = calc({ otc: '0', iw: '100' });
+  assert.equal(result.lines.iw.performance, 100);
   assert.equal(result.totals.rate, 15);
   assert.equal(result.totals.grossOTCKop, 0);
   assert.equal(result.totals.netKop, 115500);
 });
 
-test('two over-target lines are capped at 30%, and actuals are unmodified', () => {
-  const result = calc({ otc: '105', iw: '110' });
-  assert.equal(result.lines.otc.performance, 105);
-  assert.equal(result.lines.iw.performance, 110);
+test('two fully earned lines reach 30% at the exact 100% input ceiling', () => {
+  const result = calc({ otc: '100', iw: '100,00' });
+  assert.equal(result.lines.otc.performance, 100);
+  assert.equal(result.lines.iw.performance, 100);
   assert.equal(result.totals.rate, 30);
   assert.equal(result.totals.grossKop, 300000);
 });
@@ -102,20 +102,43 @@ test('strict numeric syntax rejects grouping, partial, or nondecimal input', () 
 
 test('localized decimals and valid grouping accepted, including iOS spaces', () => {
   for (const salary of ['38 600,00', '38\u00a0600.00', ' 38\u202f600,00 ', '38600']) {
-    const result = calc({ salary, tax: '23,0', otc: '105.00', iw: '98,0' });
+    const result = calc({ salary, tax: '23,0', otc: '100.00', iw: '98,0' });
     assert.equal(result.totals.netKop, 802494, salary);
     assert.equal(result.totals.grossKop, 1042200, salary);
     assert.equal(result.totals.taxKop, 239706, salary);
   }
 });
 
-test('range constraints match #38 preview: positive salary, tax ≤100, performance ≤999', () => {
+test('range constraints: positive salary, tax ≤100, each plan strictly 0–100 inclusive', () => {
   for (const [field, value] of [['salary', '0'], ['salary', '1000000000.01'],
-    ['tax', '100.00000000000000000001'], ['otc', '999.0001'], ['iw', '1000']]) {
+    ['tax', '100.00000000000000000001'], ['otc', '100.0001'], ['iw', '1000']]) {
     assert.deepEqual(calc({ [field]: value }).errors, { [field]: 'range' });
   }
-  assert.equal(calc({ salary: '1\u202f000\u202f000\u202f000', otc: '999' }).totals.grossKop, 30_000_000_000);
+  assert.equal(calc({ salary: '1\u202f000\u202f000\u202f000', otc: '100' }).totals.grossKop, 30_000_000_000);
   assert.equal(calc({ salary: '0,01', otc: '0', iw: '0' }).totals.grossKop, 0);
+});
+
+
+test('every over-100 decimal is invalid for either plan without clamping or stale totals', () => {
+  for (const field of ['otc','iw']) {
+    const other = field === 'otc' ? 'iw' : 'otc';
+    for (const raw of ['100.01','100,01','100.00000000000000000001','101','105','569','999','1 000']) {
+      const result = calc({ [field]:raw,[other]:'99,99' });
+      assert.equal(result.status,'invalid',field+' '+raw);
+      assert.deepEqual(result.errors,{[field]:'range'});
+      assert.equal(result.lines[field],null);
+      assert.deepEqual(result.lines[other],{performance:99.99,rate:12,tier:98});
+      assert.equal(result.totals,null);
+    }
+    const fixed=calc({ [field]:'100,00',[other]:'100' });
+    assert.equal(fixed.status,'ready');
+    assert.equal(fixed.lines[field].performance,100);
+    assert.equal(fixed.totals.rate,30);
+  }
+  const both=calc({otc:'105',iw:'569'});
+  assert.deepEqual(both.errors,{otc:'range',iw:'range'});
+  assert.deepEqual(both.lines,{otc:null,iw:null});
+  assert.equal(both.totals,null);
 });
 
 test('zero, full and fractional tax, with exact half-up kopeck rounding', () => {
@@ -148,4 +171,22 @@ test('currency formatting uses localized two-decimal digits without a unit', () 
   assert.equal(formatMoneyKop(802494).replace(/\s/g, ' '), '8 024,94');
   assert.equal(formatMoneyKop(0), '0,00');
   assert.equal(formatMoneyKop(null), '—');
+});
+
+
+test('large salaries retain exact kopecks up to the technical guard', () => {
+  for (const [salary,gross,tax,net] of [
+    ['100000',3000000,690000,2310000],
+    ['1000000',30000000,6900000,23100000],
+    ['123456789.01',3703703670,851851844,2851851826],
+    ['1000000000,00',30000000000,6900000000,23100000000],
+  ]) {
+    const r=calc({salary,tax:'23',otc:'100',iw:'100'});
+    assert.equal(r.status,'ready',salary);
+    assert.equal(r.totals.grossKop,gross,salary);
+    assert.equal(r.totals.taxKop,tax,salary);
+    assert.equal(r.totals.netKop,net,salary);
+  }
+  assert.equal(calc({salary:'1000000000.01'}).totals,null);
+  assert.equal(calc({salary:'1000000000.001'}).errors.salary,'precision');
 });

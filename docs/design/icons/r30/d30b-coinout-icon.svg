@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128"><title>35 · Чекан видачі</title><defs>
+<linearGradient id="shell" x1=".03" y1=".01" x2=".95" y2="1"><stop stop-color="#aeb8ba"/><stop offset=".24" stop-color="#78858a"/><stop offset=".54" stop-color="#414c50"/><stop offset=".9" stop-color="#17252a"/><stop offset="1" stop-color="#354043"/></linearGradient>
+<radialGradient id="stone" cx=".18" cy=".1" r="1"><stop stop-color="#e9ebe2"/><stop offset=".52" stop-color="#bbc3bf"/><stop offset="1" stop-color="#818e92"/></radialGradient>
+<radialGradient id="mid" cx=".20" cy=".12" r="1"><stop stop-color="#a8b5b7"/><stop offset=".43" stop-color="#7e8c8f"/><stop offset=".78" stop-color="#526064"/><stop offset="1" stop-color="#414a4f"/></radialGradient>
+<radialGradient id="night" cx=".16" cy=".08" r="1"><stop stop-color="#657175"/><stop offset=".52" stop-color="#364247"/><stop offset="1" stop-color="#222b31"/></radialGradient>
+<linearGradient id="ceramic" x1=".06" y1=".05" x2=".85" y2="1"><stop stop-color="#f8f4e8"/><stop offset=".4" stop-color="#bfc4bd"/><stop offset=".73" stop-color="#849394"/><stop offset="1" stop-color="#48565c"/></linearGradient>
+<linearGradient id="copper" x1=".09" y1=".04" x2=".9" y2=".95"><stop stop-color="#ffe8b7"/><stop offset=".24" stop-color="#cba374"/><stop offset=".51" stop-color="#ab7041"/><stop offset=".77" stop-color="#e2b078"/><stop offset="1" stop-color="#734c37"/></linearGradient>
+<linearGradient id="paper" x1=".15" y1=".07" x2=".88" y2="1"><stop stop-color="#e9cc9e"/><stop offset=".44" stop-color="#c7a174"/><stop offset=".8" stop-color="#ae784a"/><stop offset="1" stop-color="#936345"/></linearGradient>
+<linearGradient id="light-paper" x1=".15" y1=".07" x2=".88" y2="1"><stop stop-color="#f8efd6"/><stop offset=".44" stop-color="#d9c3a0"/><stop offset=".9" stop-color="#b7a080"/><stop offset="1" stop-color="#b49a79"/></linearGradient>
+<linearGradient id="ink" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#384344"/><stop offset=".45" stop-color="#202b2e"/><stop offset="1" stop-color="#40382d"/></linearGradient>
+<linearGradient id="rim" x1=".15" y1=".02" x2=".86" y2=".9"><stop stop-color="#fff8e1" stop-opacity=".75"/><stop offset=".33" stop-color="#fff4d4" stop-opacity=".22"/><stop offset=".68" stop-color="#758786" stop-opacity=".15"/><stop offset="1" stop-color="#ede7d1" stop-opacity=".52"/></linearGradient>
+<radialGradient id="glass" cx=".25" cy=".14" r=".88"><stop stop-color="#fff8e2" stop-opacity=".40"/><stop offset=".46" stop-color="#cad8d3" stop-opacity=".07"/><stop offset=".77" stop-color="#73878b" stop-opacity=".03"/><stop offset="1" stop-color="#14252b" stop-opacity=".31"/></radialGradient>
+<filter id="drop" x="-40%" y="-30%" width="180%" height="180%"><feDropShadow dx="1" dy="4" stdDeviation="3.5" flood-color="#152226" flood-opacity=".54"/></filter></defs><rect width="128" height="128" fill="url(#mid)"/><path d="M15 84L21 71Q28 64 39 64H90Q104 64 109 73L114 85Q119 99 104 105H30Q18 102 15 90Z" fill="url(#shell)" filter="url(#drop)"/>
+<ellipse cx="65" cy="83" rx="46" ry="16" fill="#19272d"/>
+<ellipse cx="65" cy="84" rx="38" ry="11" fill="#151e21"/>
+<ellipse cx="66" cy="52" rx="35" ry="38" fill="#634c37" filter="url(#drop)"/>
+<ellipse cx="64" cy="50" rx="35" ry="38" fill="url(#copper)"/>
+<ellipse cx="63" cy="49" rx="29" ry="33" fill="url(#light-paper)"/>
+<ellipse cx="63" cy="49" rx="27" ry="31" fill="none" stroke="#9b7952" stroke-width="1.1" opacity=".8"/>
+<path d="M335 -12Q260 -12 209.0 17.0Q158 46 132.5 94.0Q107 142 107 199Q107 207 107.5 214.0Q108 221 109 228H38V318H146L210 352L271 384V386H163H38V476H397Q399 483 400.5 491.0Q402 499 402 508Q402 551 379.5 570.0Q357 589 316 589Q280 589 247.5 574.5Q215 560 192 534L118 627Q150 664 204.5 687.0Q259 710 322 710Q391 710 439.0 684.0Q487 658 512.0 615.5Q537 573 537 523Q537 513 536.0 500.5Q535 488 532 476H606V386H487L425 352L367 320V318H475H606V228H245Q244 222 243.0 216.0Q242 210 242 203Q242 154 268.5 130.0Q295 106 341 106Q376 106 408.0 122.0Q440 138 476 177L552 84Q518 43 462.5 15.5Q407 -12 335 -12Z" transform="translate(63 49) scale(0.04847645429362881 -0.04847645429362881) translate(-322 -349)" fill="url(#ink)"/><ellipse cx="63" cy="49" rx="29" ry="33" fill="url(#glass)"/>
+<path d="M35 41Q39 25 49 21" fill="none" stroke="#fff2c9" stroke-opacity=".84" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M18 87Q27 99 50 99H84Q106 99 114 85L115 92Q111 104 98 105H32Q20 102 18 93Z" fill="url(#ceramic)"/>
+<path d="M46 98H86Q106 97 110 90" fill="none" stroke="url(#rim)" stroke-width="1.45" stroke-linecap="round"/></svg>

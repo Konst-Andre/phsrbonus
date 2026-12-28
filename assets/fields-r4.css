@@ -1,0 +1,133 @@
+/* R4 instrument engraving. Load after scale-contour and iOS styles. */
+:root {
+  --phsr-lettering: Exo, Plex, sans-serif;
+  --field-cap-color: #485151;
+  --field-cut-face: linear-gradient(144deg,#f0efeb,#e8e7e2 55%,#dbdbd5);
+  --field-cut-lift: inset 0 1px 0 #fffefa, 1px 4px 7px #5659522b;
+  --clear-face: linear-gradient(150deg,#fffcf2,#eeede4 52%,#d5d5cb);
+  --clear-pressed:#dbdbd1;
+  --clear-rim:#fcfbf3;
+  --clear-edge:#c4c8bd;
+  --clear-shadow:#747d6f66;
+  --clear-ink: #424b4c;
+  --legend-etch: #fffc;
+}
+:root.dark {
+  --field-cap-color: #bcc3c0;
+  --field-cut-face: linear-gradient(144deg,#343a3e,#2e3438 54%,#23292e);
+  --field-cut-lift: inset 0 1px 0 #9ba5a72f, 1px 4px 7px #090c10a0;
+  --clear-face: linear-gradient(150deg,#4d585b,#3d494c 52%,#2c383c);
+  --clear-pressed:#303a3e;
+  --clear-rim:#697777;
+  --clear-edge:#283336;
+  --clear-shadow:#111a1da6;
+  --clear-ink: #d1d9d4;
+  --legend-etch: #070b0dc9;
+}
+body, .inputs h2, .fields label, .indicator dt,
+.scale .threshold, .app-foot {font-family: var(--phsr-lettering)}
+.inputs h2 {font-weight: 650;letter-spacing: -.025em}
+:root[data-contour] .scale .scale-head > span {
+  font: 545 .6875rem/17px var(--phsr-lettering);
+  letter-spacing:.025em;
+  text-shadow:0 1px 0 var(--legend-etch);
+}
+.scale .threshold {letter-spacing: .02em}
+.indicator dt {font-weight: 550;letter-spacing: .012em}
+.fields .input-row {
+  margin-top:0;
+  min-height:60px;
+  background:var(--field-cut-face);
+  box-shadow:var(--field-cut-lift);
+}
+/* Keep the ceramic body at rest on focus; its existing ::after draws the ring. */
+.fields .input-row:focus-within {box-shadow:var(--field-cut-lift)}
+.field-legend {
+  position:absolute;
+  z-index:3;
+  inset: 6px 9px auto;
+  color:var(--field-cap-color);
+  font: 565 .6875rem/1.15 var(--phsr-lettering);
+  letter-spacing:.015em;
+  pointer-events:none;
+}
+.fields .input-row input {
+  position:relative;
+  z-index:1;
+  box-sizing:border-box;
+  height:60px;
+  padding-block:15px 0;
+  /* Native numeric editing and the iOS 16 px minimum come from ios-native.css. */
+}
+.fields .field-unit {position:relative;z-index:1;margin-top:15px}
+/* Field-level feedback stays available through aria-describedby, without
+   pushing the input grid around. There is one separate polite status channel. */
+.fields .err,.toast-announcer {
+  position:absolute!important;width:1px!important;height:1px!important;
+  overflow:hidden!important;clip:rect(0,0,0,0);
+  white-space:nowrap!important;padding:0!important;margin:-1px!important;border:0!important;
+}
+.fields .err:not(:empty) {display:block}
+/* Aged copper fault line persists after the advisory closes. Unlike the
+   focus ring, it means invalid syntax/range, never a valid low performance. */
+:root {--field-invalid-edge:#a96656ad}
+:root.dark {--field-invalid-edge:#cd8b78ba}
+.fields .input-row:has(input[aria-invalid="true"])::after {
+  content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;
+  pointer-events:none;box-shadow:inset 0 0 0 1px var(--field-invalid-edge);
+}
+@media(forced-colors:active) {
+  .fields .input-row:has(input[aria-invalid="true"])::after {outline:1px solid CanvasText;outline-offset:-1px}
+}
+
+
+#clear {
+  /* Retain the full hidden 44 px target; the inlaid cap itself is smaller. */
+  width:44px;height:44px;flex:0 0 44px;
+  padding:0;place-items:center;place-content:center;
+  border-radius:12px;color:var(--clear-ink);
+  -webkit-tap-highlight-color:transparent;
+}
+#clear::before {
+  inset:7px 6px;
+  border-radius:9px 12px 9px 12px;
+  opacity:1;
+  background:var(--clear-face);
+  box-shadow:inset 0 1px 1px var(--clear-rim),inset 0 -1px 2px var(--clear-edge),
+             0 2px 2px -1px var(--clear-shadow),0 3px 4px -2px var(--clear-shadow);
+}
+#clear svg {
+  width:16px;
+  height:16px;
+  color:inherit;stroke:currentColor;stroke-width:1.55;
+  transform:translate(-.2px,-.25px);
+}
+#clear:active::before {
+  background:var(--clear-pressed);
+  box-shadow:inset 0 1.5px 3px var(--clear-shadow),inset 0 -1px 1px var(--clear-rim);
+  transform:translateY(1px) scale(.96);
+}
+#clear:active svg {translate:0 .65px}
+@media (forced-colors:active) {
+  #clear, .fields .input-row {border:1px solid ButtonText}
+  .field-legend {color:CanvasText}
+}
+
+/* R13 the engraved unit owns its own immutable slot. The native input can
+   scroll a very long pasted value without painting over ₴/% or losing its
+   caret. Compact long entries only; the editor remains at least 16 CSS px. */
+.fields .input-row {column-gap:5px}
+.fields .input-row input {flex:1 1 0%;width:0;min-width:0;padding-inline-end:2px}
+.fields .field-unit {flex:0 0 auto;min-width:1em;text-align:end;padding-inline-start:0}
+.fields .input-row input.long-input {font-size:max(16px,1rem)}
+.fields .input-row input.long-input:not(:focus) {text-overflow:ellipsis}
+
+/* A blank tax field can remind, but never silently refill or calculate. */
+#tax::placeholder {
+  font-family:Plex,sans-serif;
+  font-size:clamp(12px,3.45vw,14px);
+  font-weight:500;
+  letter-spacing:0;
+  color:var(--sub);
+  opacity:.82;
+}

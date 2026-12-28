@@ -50,10 +50,19 @@ with sync_playwright() as p:
      assert page.locator('#salary').input_value()=='120 000'
      page.locator('#salary').fill('10 000')
      page.locator('#salary').blur()
+     # Allow the delayed lamp ignition to start, then wait for real optical cues to settle.
+     page.wait_for_timeout(660)
+     page.wait_for_function("!document.querySelector('.nixie-transient,.ui-motion-effect,.ui-motion-veil')",timeout=3500)
      page.screenshot(path=out/f'{k}-{width}-{theme}.png', full_page=False)
      assert all(u.startswith(root) for u in requests), requests
      assert page.evaluate('localStorage.length')==0
-     page.locator('#iw').fill('120');assert readout()=='2079,00гривень'
+     page.locator('#iw').fill('120')
+     assert readout()=='Результатвідсутній' and page.locator('#iw').get_attribute('aria-invalid')=='true'
+     assert page.locator('#iw').input_value()=='120' and page.locator('#iwError').inner_text()=='Від 0 до 100%'
+     assert all(page.locator('#'+id).inner_text()=='—' for id in ('gross','withheld','panelRate'))
+     assert page.locator('#lenses li[data-tier="100"]').get_attribute('data-active')=='false'
+     page.locator('#iw').fill('100,00');assert readout()=='2079,00гривень'
+     assert page.locator('#iw').get_attribute('aria-invalid')=='false'
      page.locator('#iw').fill('99,99');assert readout()=='1848,00гривень'
      page.locator('#otc').fill('94.9');page.locator('#iw').fill('80');assert readout()=='0,00гривень'
      page.locator('#salary').fill('123456789.01');page.locator('#otc').fill('100');page.locator('#iw').fill('100')
@@ -69,6 +78,7 @@ with sync_playwright() as p:
        page.locator('#otc').fill(plan);assert any('бонус '+r+' відсотків, OTC' in l.get_attribute('aria-label') for l in page.locator('.lenses li[data-active=true]').all()),plan
       page.locator('#otc').fill('bad');assert readout()=='Результатвідсутній' and page.locator('#otc').get_attribute('aria-invalid')=='true'
      page.locator('#theme').tap()
+     page.wait_for_function('(theme)=>document.documentElement.dataset.theme!==theme',arg=theme,timeout=3500)
      assert page.locator('html').get_attribute('data-theme')!=theme and not errors
      page.reload()
      page.wait_for_selector('#lenses li')
@@ -76,7 +86,7 @@ with sync_playwright() as p:
      assert all(page.locator('#'+id).input_value()=='' for id in ('salary','otc','iw'))
      assert page.evaluate('Object.keys(localStorage)') == ['phsr_theme']
      assert all(u.startswith(root) for u in requests), requests
-     data.append(dict(browser=k,version=b.version,design=edition,theme=theme,width=width,checks='empty, demo, lenses, no overflow, 44px, >100 cap, 99.99, zero, clear retains tax, 95, other tier boundaries at 375, invalid at 375, theme, no summary, native input caret with embedded Nixie font loaded, large decimal amount, no JS errors'))
+     data.append(dict(browser=k,version=b.version,design=edition,theme=theme,width=width,checks='empty, demo, lenses, no overflow, 44px, >100 strict invalid (no clamp), 99.99, zero, clear retains tax, 95, other tier boundaries at 375, invalid at 375, theme, no summary, native input caret with embedded Nixie font loaded, large decimal amount, no JS errors'))
      print(k,b.version,edition,theme,width,'PASS',flush=True)
      page.close()
   b.close()

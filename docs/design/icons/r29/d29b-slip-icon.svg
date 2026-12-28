@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128"><title>29 · Квиток плану</title><defs>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69736f"/><stop offset=".25" stop-color="#3e4748"/><stop offset=".61" stop-color="#20282a"/><stop offset="1" stop-color="#171b1f"/></linearGradient>
+<radialGradient id="black" cx=".3" cy=".23" r=".86"><stop stop-color="#535455"/><stop offset=".5" stop-color="#2d3335"/><stop offset="1" stop-color="#212527"/></radialGradient>
+<radialGradient id="stone" cx=".16" cy=".1" r=".96"><stop stop-color="#eee8d9"/><stop offset=".51" stop-color="#d1d0c6"/><stop offset="1" stop-color="#a7aaa2"/></radialGradient>
+<linearGradient id="brass" x1=".13" y1=".04" x2=".9" y2=".95"><stop stop-color="#ffeeb8"/><stop offset=".18" stop-color="#d7a66b"/><stop offset=".42" stop-color="#72452d"/><stop offset=".61" stop-color="#df9d5a"/><stop offset=".90" stop-color="#c38343"/><stop offset="1" stop-color="#75482d"/></linearGradient>
+<linearGradient id="wire" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#fff1bd"/><stop offset=".38" stop-color="#ffcd79"/><stop offset="1" stop-color="#ed9548"/></linearGradient>
+<linearGradient id="int" x1=".04" y1=".03" x2=".85" y2=".98"><stop stop-color="#2c211a"/><stop offset=".57" stop-color="#171d1e"/><stop offset="1" stop-color="#473628"/></linearGradient>
+<linearGradient id="glass" x1=".15" y1=".04" x2=".70" y2=".9"><stop stop-color="#e5ebdf" stop-opacity=".5"/><stop offset=".26" stop-color="#c2d6cd" stop-opacity=".16"/><stop offset=".64" stop-color="#879b91" stop-opacity="0"/><stop offset=".9" stop-color="#121d1c" stop-opacity=".3"/><stop offset="1" stop-color="#f6e4ad" stop-opacity=".14"/></linearGradient>
+<radialGradient id="gas" cx=".48" cy=".67" r=".72"><stop stop-color="#dd9140" stop-opacity=".42"/><stop offset=".40" stop-color="#b46c31" stop-opacity=".17"/><stop offset="1" stop-color="#ce8239" stop-opacity="0"/></radialGradient>
+<linearGradient id="paper" x1=".0" y1=".0" x2=".85" y2="1"><stop stop-color="#fff8e4"/><stop offset=".62" stop-color="#e5d9c1"/><stop offset="1" stop-color="#b9ab93"/></linearGradient>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="1" dy="3" stdDeviation="3.2" flood-color="#111414" flood-opacity=".45"/></filter>
+</defs><rect width="128" height="128" fill="url(#black)"/><path d="M29 18H94Q104 18 104 29V110L93 102L82 110L70 102L58 110L46 102L34 110L24 102V25Q24 18 29 18Z" fill="url(#dark)" filter="url(#shadow)"/>
+<path d="M34 20H90Q99 20 99 28V100L92 95L82 102L70 95L58 102L46 95L35 102L29 97V27Q29 20 34 20Z" fill="url(#paper)"/>
+<path d="M36 27H91M36 30H64" stroke="#fff8e5" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M38 57L51 48L63 52L83 36M69 36H83V49" stroke="#85542c" stroke-width="5.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38 57L51 48L63 52L83 36" stroke="#dfaa65" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="37" y="65" width="54" height="29" rx="10" fill="url(#brass)"/>
+<rect x="39" y="67" width="50" height="25" rx="8" fill="url(#int)"/>
+<rect x="39" y="67" width="50" height="25" rx="8" fill="url(#gas)"/>
+<g transform="translate(64 79.5) scale(0.68)" fill="none" stroke="url(#wire)" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 -13Q3 -16 -4 -13Q-14 -9 -5 -3L5 3Q14 9 4 13Q-3 16 -9 12M-12 -3H12M-12 4H12"/></g><rect x="39" y="67" width="50" height="25" rx="8" fill="url(#glass)"/>
+<path d="M43 68H59" stroke="#ffe8b6" stroke-width="1.3" stroke-opacity=".65" stroke-linecap="round"/></svg>

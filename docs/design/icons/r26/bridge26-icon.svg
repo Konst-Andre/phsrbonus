@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Pharma Bonus">
+<defs>
+<linearGradient id="body" x1=".05" y1="0" x2=".93" y2="1"><stop stop-color="#f7f0e2"/><stop offset=".30" stop-color="#d4d1c9"/><stop offset=".75" stop-color="#a2a5ad"/><stop offset="1" stop-color="#747984"/></linearGradient>
+<radialGradient id="lens" cx=".24" cy=".12" r=".94"><stop stop-color="#f7f0e2" stop-opacity=".69"/><stop offset=".42" stop-color="#d4d1c9" stop-opacity=".14"/><stop offset="1" stop-color="#747984" stop-opacity=".57"/></radialGradient>
+<radialGradient id="under" cx=".64" cy=".72" r=".72"><stop stop-color="#fff1cc" stop-opacity=".22"/><stop offset=".7" stop-color="#f7f0e2" stop-opacity="0"/></radialGradient>
+<linearGradient id="mark" x1=".05" y1="0" x2=".88" y2=".96"><stop stop-color="#b78446"/><stop offset=".45" stop-color="#986036"/><stop offset=".92" stop-color="#68402d"/><stop offset="1" stop-color="#986036"/></linearGradient>
+<linearGradient id="bevel" x1=".06" y1="0" x2=".82" y2=".9"><stop stop-color="#fff1cc" stop-opacity=".66"/><stop offset=".42" stop-color="#fff1cc" stop-opacity=".1"/><stop offset=".76" stop-color="#68402d" stop-opacity=".70"/><stop offset="1" stop-color="#b78446" stop-opacity=".37"/></linearGradient>
+<linearGradient id="surface" x1="0" y1="0" x2=".92" y2=".9"><stop stop-color="#f7f0e2" stop-opacity=".14"/><stop offset=".3" stop-color="#f7f0e2" stop-opacity="0"/><stop offset=".72" stop-color="#fff1cc" stop-opacity=".035"/><stop offset="1" stop-color="#747984" stop-opacity=".12"/></linearGradient>
+<filter id="soft" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="glint" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="20"/></filter>
+<clipPath id="clip"><path d="M83 130Q83 100 113 100H215Q242 100 242 127V182Q242 202 222 202H195Q173 202 173 224V240Q173 262 195 262H229Q249 262 249 282V317Q249 347 219 347H113Q83 347 83 317ZM429 382Q429 412 399 412H297Q270 412 270 385V330Q270 310 290 310H317Q339 310 339 288V272Q339 250 317 250H283Q263 250 263 230V195Q263 165 293 165H399Q429 165 429 195Z" fill-rule="evenodd"/></clipPath>
+</defs>
+<rect width="512" height="512" fill="url(#body)"/><rect width="512" height="512" fill="url(#lens)"/><rect width="512" height="512" fill="url(#under)"/><path d="M-35 206Q3 15 275 -27Q133 17 54 127Z" fill="#f7f0e2" opacity=".32" filter="url(#glint)"/><path d="M538 277Q470 441 244 530Q421 508 532 340Z" fill="#d4d1c9" opacity=".3" filter="url(#glint)"/>
+<g transform="translate(256 256) scale(1) translate(-256 -256)">
+<path d="M83 130Q83 100 113 100H215Q242 100 242 127V182Q242 202 222 202H195Q173 202 173 224V240Q173 262 195 262H229Q249 262 249 282V317Q249 347 219 347H113Q83 347 83 317ZM429 382Q429 412 399 412H297Q270 412 270 385V330Q270 310 290 310H317Q339 310 339 288V272Q339 250 317 250H283Q263 250 263 230V195Q263 165 293 165H399Q429 165 429 195Z" fill="#747984" fill-rule="evenodd" transform="translate(0 10)" opacity=".43" filter="url(#soft)"/>
+<path d="M83 130Q83 100 113 100H215Q242 100 242 127V182Q242 202 222 202H195Q173 202 173 224V240Q173 262 195 262H229Q249 262 249 282V317Q249 347 219 347H113Q83 347 83 317ZM429 382Q429 412 399 412H297Q270 412 270 385V330Q270 310 290 310H317Q339 310 339 288V272Q339 250 317 250H283Q263 250 263 230V195Q263 165 293 165H399Q429 165 429 195Z" fill="#68402d" fill-rule="evenodd" transform="translate(0 5)" opacity=".85"/>
+<path d="M83 130Q83 100 113 100H215Q242 100 242 127V182Q242 202 222 202H195Q173 202 173 224V240Q173 262 195 262H229Q249 262 249 282V317Q249 347 219 347H113Q83 347 83 317ZM429 382Q429 412 399 412H297Q270 412 270 385V330Q270 310 290 310H317Q339 310 339 288V272Q339 250 317 250H283Q263 250 263 230V195Q263 165 293 165H399Q429 165 429 195Z" fill="url(#mark)" fill-rule="evenodd" stroke="url(#bevel)" stroke-linejoin="round" stroke-width="1.6"/>
+<g clip-path="url(#clip)"><path d="M65 90Q220 72 454 144L454 180Q208 116 65 161Z" opacity=".29" fill="#fff1cc" filter="url(#glint)"/></g>
+</g>
+<rect width="512" height="512" fill="url(#surface)"/>
+</svg>

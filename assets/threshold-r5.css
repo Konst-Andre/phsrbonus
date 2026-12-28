@@ -1,0 +1,58 @@
+/* Selected ceramic foot. Keep the machine's groove, lenses and reading order.
+   The screen-reader title and each LI's aria-label describe the full relationship. */
+:root {
+  --scale-etch: #566060;
+  --scale-lit-etch: #86461e;
+  --scale-cap-high: #f4f2eb;
+  --scale-cap-mid: #e0e0d9;
+  --scale-cap-low: #c7c8c1;
+  --scale-incise: #f8f8f1;
+}
+:root.dark {
+  --scale-etch: #bac3bf;
+  --scale-lit-etch: #ffc489;
+  --scale-cap-high: #474f51;
+  --scale-cap-mid: #323a3d;
+  --scale-cap-low: #252b2e;
+  --scale-incise: #13191d;
+}
+:root[data-threshold="socket"][data-contour] .scale { margin-top:5px; }
+:root[data-threshold="socket"][data-contour] .scale-head {
+  position:absolute; width:0; height:0; min-height:0; margin:0; padding:0; overflow:hidden;
+}
+:root[data-threshold="socket"] .scale .threshold {
+  box-sizing:border-box;
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.18em;
+  min-height:17px;
+  padding:0 7px;
+  border-radius:4px;
+  color:var(--scale-etch);
+  font-size:.67rem;
+  line-height:1.15;
+  font-weight:550;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.005em;
+  text-shadow:0 1px 0 var(--scale-incise);
+  white-space:nowrap;
+}
+/* The lower mark is plan performance; the SVG mark inside the lens
+   distinguishes the upper bonus rate, without duplicating accessible text. */
+:root[data-threshold="socket"] .scale .threshold::after { content:"%"; font-size:.84em; }
+:root[data-threshold="socket"] .lenses li[data-active="true"] .threshold { color:var(--scale-lit-etch); font-weight:640; }
+
+/* The chosen ceramic foot: lens collar, tongue and engraved plan threshold. */
+:root[data-threshold="socket"] .lenses li::before {
+  height:87px;
+  border-radius:50% 50% 17px 17px / 40% 40% 19px 19px;
+  background:linear-gradient(157deg,var(--scale-cap-high),var(--scale-cap-mid) 66%,var(--scale-cap-low));
+}
+:root[data-threshold="socket"] .scale .threshold { margin-top:2px; margin-bottom:3px; min-height:15px; padding-inline:4px; }
+:root[data-threshold="socket"] .lenses { row-gap:10px; }
+@media(max-width:345px) { :root[data-threshold="socket"] .lenses li::before{height:79px} }
+@media(forced-colors:active) {
+  :root[data-threshold="socket"] .scale .threshold { border:1px solid CanvasText; color:CanvasText; text-shadow:none; }
+}

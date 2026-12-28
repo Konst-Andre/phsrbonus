@@ -17,7 +17,7 @@ button{cursor:pointer;color:var(--text);border:0;background:transparent;width:44
 button:before{content:'';position:absolute;inset:5px;border-radius:50%;background:linear-gradient(135deg,var(--top),var(--down));box-shadow:var(--lift);z-index:-1}
 button:active:before{box-shadow:var(--cut)}
 button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:10px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:10px}
 #theme svg+svg{display:none}
 .dark #theme svg:first-child{display:none}
 .dark #theme svg+svg{display:block}
@@ -91,9 +91,11 @@ h2{font:600 17px Exo,sans-serif;letter-spacing:-.4px;margin:0}
 :root.dark{--plane:#23272b;--top:#393e42;--across:#2e3438;--down:#202529;--floor:#262b2e;--hi:#7c818562;--shadow:#101315b0;--text:#f5f3ec;--sub:#c1c7c5;--accent:#fbb67b;--stroke:#808987;--cut:inset 3px 5px 8px -1px #0c1114b5,inset -4px -3px 6px #545b5f42;--lift:-4px -5px 9px #4c52574d,7px 9px 11px -5px #111619bf,inset 1px 1px 1px #88919457,inset -1px -1px 2px #0d111443;--hero-top:#484e4d;--hero-mid:#343a3b;--hero-bottom:#252a2b;--well-top:#151919;--well-bottom:#282d2c;--rail-bg:#282e30;--rail-hi:#656e6b;--rail-low:#1b2121}
 body{background:radial-gradient(ellipse at -15% -15%,var(--top),transparent 55%),linear-gradient(140deg,var(--plane),var(--down))}
 .shell{padding:14px 15px 18px}
-.dock{margin:0 12px 0 0;min-height:44px;border-radius:27px 22px 27px 22px;background:linear-gradient(130deg,var(--top),var(--across) 52%,var(--down));box-shadow:0 3px 8px -3px var(--shadow),inset 0 1px 0 var(--hi);padding:0 5px 0 16px}
+.dock{min-height:44px;border-radius:25px 25px 21px 21px;background:linear-gradient(130deg,var(--top),var(--across) 52%,var(--down));box-shadow:0 3px 8px -3px var(--shadow),inset 0 1px 0 var(--hi);padding:0 5px 0 16px}
 .brand{letter-spacing:-.8px}
-#theme:before{inset:8px;border-radius:60% 40% 53% 45%;background:linear-gradient(140deg,var(--top),var(--down));box-shadow:var(--lift)}
+#theme{flex:none;border-radius:50%}
+#theme:before{inset:7px;border-radius:50%;background:radial-gradient(circle at 33% 25%,var(--top),var(--across) 52%,var(--down) 90%);box-shadow:var(--lift)}
+#theme:active:before{box-shadow:var(--cut)}
 .hero{margin:18px 0 14px;padding:7px 8px 14px;isolation:isolate;position:relative;border-radius:44px 21px 44px 25px;background:linear-gradient(160deg,var(--hero-top) 1%,var(--hero-mid) 47%,var(--hero-bottom) 83%);box-shadow:var(--lift)}
 .hero:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse at -4% 5%,var(--hi),transparent 44%),linear-gradient(170deg,transparent 65%,var(--hero-top) 100%);opacity:.45;pointer-events:none}
 .well{padding:0 6px 13px;isolation:isolate}
@@ -113,8 +115,18 @@ body{background:radial-gradient(ellipse at -15% -15%,var(--top),transparent 55%)
 .fields{padding:9px 9px 10px;gap:10px 13px;border-radius:24px 24px 12px 25px;background:var(--floor);box-shadow:var(--cut)}
 .fields label{font-size:11px;line-height:1.15;padding:0}
 .input-row{border-radius:13px 18px 13px 15px;background:linear-gradient(135deg,var(--top),var(--across) 62%,var(--down));box-shadow:var(--lift);margin-top:5px;padding:0 9px}
+/* Thin amber lip on the same surface as the number and unit. */
+:root{--field-focus-edge:#d9914bb5;--field-focus-key:#98601f;--field-caret:#a55d17}
+:root.dark{--field-focus-edge:#ffb879a6;--field-focus-key:#ffd09a;--field-caret:#ffb879}
 .input-row:focus-within{box-shadow:var(--cut)}
-.input-row input{font-size:17px}
+.input-row:focus-within::after{content:'';position:absolute;z-index:3;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--field-focus-edge);pointer-events:none}
+.input-row input{font-size:17px;outline:none}
+@media(any-pointer:fine),(prefers-contrast:more){
+ .input-row:has(input:focus-visible)::after{box-shadow:inset 0 0 0 1px var(--field-focus-key)}
+}
+@media(forced-colors:active){
+ .input-row:focus-within::after{outline:1px solid Highlight;outline-offset:-1px}
+}
 .scale{margin-top:16px;background:none;box-shadow:none;padding:0 5px 0}
 .scale-head{padding-inline:4px;margin-bottom:7px}
 .lenses{padding:5px 8px 6px;margin:0;gap:7px 7px;background:none;box-shadow:none;position:relative;isolation:isolate}
@@ -148,17 +160,31 @@ body{background:radial-gradient(ellipse at -15% -15%,var(--top),transparent 55%)
 .scale-head{padding-inline:3px;margin-bottom:8px}
 .lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:1px 0;gap:9px 4px;list-style:none;box-shadow:none;background:transparent}
 .lenses::before,.lenses::after{display:none!important}
-.lenses li:nth-child(n){position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:4px 0 0;gap:0;border-radius:0;box-shadow:none;background:none}
+.lenses li:nth-child(n){position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:2px 0 0;gap:0;border-radius:0;box-shadow:none;background:none}
 .lenses li::before{content:'';position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(142deg,var(--top) 3%,var(--hero-mid) 52%,var(--hero-bottom) 88%);box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi),inset -1px -1px 1px var(--shadow)}
-.lens,.lenses li[data-active=true] .lens{width:60px;height:60px;padding:1px;box-shadow:none;background:none;filter:drop-shadow(1px 2px 1.5px #11171c60)}
+.lens,.lenses li[data-active=true] .lens{width:64px;height:64px;padding:0;box-shadow:none;background:none;filter:drop-shadow(1px 2px 1.5px #11171c60)}
 .lenses li[data-active=true]::before{box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi),0 0 6px #e6a46734}
-.threshold{margin-top:10px;line-height:1;font-size:11px;color:var(--sub);font-weight:500}
+.threshold{margin-top:8px;line-height:1;font-size:11px;color:var(--sub);font-weight:500}
 .lenses li[data-active=true] .threshold{font-weight:600;color:var(--accent)}
+/* Near-flush ceramic bezel; daylight and graphite have independent optical depth. */
+:root{
+ --lens-glass-hi:#f6f7ef;--lens-glass-mid:#d0d2c9;--lens-glass-edge:#a1a6a0;
+ --lens-live-hi:#71513b;--lens-live-mid:#362d27;--lens-live-edge:#79685a;
+}
+:root.dark{
+ --lens-glass-hi:#485153;--lens-glass-mid:#2b3335;--lens-glass-edge:#656f6e;
+ --lens-live-hi:#594536;--lens-live-mid:#282420;--lens-live-edge:#665d50;
+}
+.lens radialGradient[id$="d"]{--glass-hi:var(--lens-glass-hi);--glass-mid:var(--lens-glass-mid);--glass-edge:var(--lens-glass-edge)}
+.lenses li[data-active=true] .lens radialGradient[id$="d"]{--glass-hi:var(--lens-live-hi);--glass-mid:var(--lens-live-mid);--glass-edge:var(--lens-live-edge)}
+.lens radialGradient[id$="d"]>stop:nth-child(1){stop-color:var(--glass-hi)}
+.lens radialGradient[id$="d"]>stop:nth-child(2){stop-color:var(--glass-mid)}
+.lens radialGradient[id$="d"]>stop:nth-child(3){stop-color:var(--glass-edge)}
 /* Real native editable inputs — no SVG overlays. Symbols fall back to PlexMono. */
 .input-row input,.indicator dd,.numeric,.field-unit,.unit,.comma{
  font-family:NixieWire,PlexMono,monospace;font-weight:400;letter-spacing:.012em;font-variant-numeric:tabular-nums;
 }
-.input-row input{font-size:19px;caret-color:var(--accent)}
+.input-row input{font-size:19px;caret-color:var(--field-caret)}
 .indicator dd{font-size:clamp(12px,3.8vw,14.25px);line-height:1.24;white-space:normal;overflow-wrap:anywhere;color:var(--text)}
 .indicator dd.long{font-size:9.5px}
 .field-unit{font-size:12px}
@@ -169,10 +195,56 @@ body{background:radial-gradient(ellipse at -15% -15%,var(--top),transparent 55%)
 .scale{padding-inline:4px}
 .lenses{row-gap:7px}
 .lenses li::before{width:60px;height:60px}
-.lens,.lenses li[data-active=true] .lens{width:52px;height:52px}
-.threshold{margin-top:9px}}
+.lens,.lenses li[data-active=true] .lens{width:56px;height:56px}
+.threshold{margin-top:7px}}
 @font-face{font-family:NixieWire;src:url(./fonts/nixie-wire.ttf) format('truetype');font-weight:400;font-display:block;}/* Keep the original lamp stand's separators; boost only etched readout typography. */
 .unit,.comma{font-family:Exo,sans-serif;font-variant-numeric:normal;letter-spacing:normal}
 .unit{font-size:15px;font-weight:500}
 .comma{font-size:20px;font-weight:700}
 .input-row input,.indicator dd{font-weight:400;-webkit-text-stroke:.1px currentColor}
+
+/* Dark glass reads through a broken reflection, not a lit brass perimeter.
+   Keep the daylight SVG, Nixie wire, and ceramic depth unchanged. */
+:root.dark .tube-glass-outline{stroke:var(--tube-edge-gradient);stroke-width:.74}
+:root.dark .tube-glass-side{stroke:#dbdbd4;stroke-width:.86;opacity:.17}
+:root.dark .lens-ceramic-edge{stroke-width:.84;stroke-opacity:.67}
+:root.dark .lens-ceramic-ticks{stroke-width:.76;stroke-opacity:.7}
+:root.dark .lenses li[data-active=true] .lens-ceramic-ticks{stroke:#c09972;stroke-width:.94;stroke-opacity:.84}
+:root.dark .lens-glass-seat{stroke-width:.85;stroke-opacity:.73}
+:root.dark .lenses li[data-active=true] .lens-glass-seat{stroke:#a08d78;stroke-width:.72;stroke-opacity:.8}
+:root.dark .lens-glass-gleam{stroke:#e2dfd2;opacity:.29}
+
+
+/* Surface reflections remain at the rim when the filament is off. The
+   stronger daylight reflection is a curved transparent pane, not a ring. */
+.lens-glass-sheen {opacity:0}
+:root:not(.dark) .lens-glass-sheen {opacity:.87}
+:root:not(.dark) .lenses li[data-active="true"] .lens-glass-sheen {opacity:.61}
+:root:not(.dark) .lens-glass-top {stroke:#fbfff9;stroke-width:1.24;opacity:.94}
+:root:not(.dark) .lenses li[data-active="true"] .lens-glass-top {stroke:#f4f6e7;stroke-width:1.11;opacity:.72}
+:root:not(.dark) .lens-glass-gleam {stroke:#fbfff9;stroke-width:1.05;opacity:.7}
+:root:not(.dark) .lenses li[data-active="true"] .lens-glass-gleam {stroke:#f6e9d5;opacity:.42}
+.lens-unit {stroke:#47514e;stroke-width:.96;pointer-events:none}
+:root.dark .lens-unit {stroke:#c8d1cc}
+.lenses li[data-active="true"] .lens .lens-unit {stroke:#ffe1b3}
+@media(forced-colors:active) {
+  :root .lenses li .lens .lens-unit {stroke:CanvasText}
+}
+
+/* R13 large exact readout: every decimal glyph keeps its physical socket.
+   A wider number contracts only the horizontal lamp row; cents preserve
+   their smaller envelope. Reserve a subtle breathing space between triads. */
+.readout[data-dense] {gap:1.5px}
+.readout[data-dense] .socket.group-end {margin-inline-end:2px}
+.readout[data-dense] .socket::after {height:5px}
+.readout[data-dense] .socket svg {filter:drop-shadow(0 1px 1px #25160d30)}
+.readout[data-dense] .comma.hardware-mark {margin-inline:0}
+.edit-readout .mini-tubes {max-width:100%}
+.edit-readout .socket.group-end {margin-inline-end:1px}
+/* Indicators remain within their ceramic compartments, not across a seam. */
+.indicator dd.long {
+  font-size:clamp(9.5px,2.65vw,11px);
+  letter-spacing:0;
+  white-space:normal;
+  overflow-wrap:normal;
+}

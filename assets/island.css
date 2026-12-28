@@ -1,0 +1,69 @@
+/* PhSR R5 selected Folio. No action beyond the actual theme button. */
+[data-island] .dock {height:52px; min-height:52px; padding:0 4px 0 16px; background:none; box-shadow:none; border-radius:0; color:var(--text);
+--i0:#fffdf7;--i1:#eeeee9;--i2:#dddeda;--lip:#ffffff;--leaf:#c0c3c0;--s:#85847d8a;--dl:#fcfaf0;--dm:#e8e8df;--dh:#d1d3cc;--ref:#fffefb;--sock:#b2b4ad8a;}
+[data-theme=dark][data-island] .dock{--i0:#42484a;--i1:#363b3d;--i2:#292f32;--lip:#859095;--leaf:#23282a;--s:#090d10b8;--dl:#535c5e;--dm:#3e4648;--dh:#333a3b;--ref:#969e995e;--sock:#121719b3;}
+[data-island] .dock::before,[data-island] .dock::after{display:none;}
+[data-island] .island-cast {position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:0;pointer-events:none;}
+[data-island] .island-cast .leaf{fill:var(--leaf)}
+[data-island] .island-cast .edge{fill:none;stroke:var(--lip);opacity:.55;stroke-width:.8;vector-effect:non-scaling-stroke;stroke-linecap:round}
+[data-island] #theme{width:44px;height:44px;min-width:44px;min-height:44px;display:grid;place-items:center;position:relative;border-radius:50%;margin:0;background:none;box-shadow:none;}
+[data-island] #theme::before{content:"";position:absolute;pointer-events:none;border-radius:50%;inset:7px;background:linear-gradient(150deg,var(--dl),var(--dm) 63%,var(--dh));box-shadow:inset 0 1px 1px var(--ref),0 1px 2px var(--sock);}
+[data-island] #theme:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+[data-island] #theme:active::before{box-shadow:inset 0 1.5px 2px var(--sock)}
+/* The SVG leaf supplies depth without a filtered negative-z compositor surface. */
+[data-island] .dock > :is(.brand,.edit-readout,#theme){z-index:1}
+@media(prefers-contrast:more){[data-island] #theme::before{outline:1px solid currentColor}}
+@media(forced-colors:active){[data-island] #theme{border:1px solid ButtonText}}
+
+/* Folio: two cast planes. The brighter facet turns the corner at the left;
+   depth varies along the casting rather than tracing a bright outline. */
+[data-island="03-folio"] .dock {
+  --folio-face-hi:#faf8f1;--folio-face-mid:#efeee8;--folio-face-low:#dfdfd8;
+  /* Pearl cast: porcelain side plane, warm neutral reflected light. */
+  --folio-leaf-hi:#eeeae2;--folio-leaf-mid:#d9d4cc;--folio-leaf-low:#bfb9b0;
+  --folio-turn-hi:#f8f5ed;--folio-turn-mid:#d7d0c4;--folio-turn-low:#bfb8ac;
+  --folio-sheen:#fffdf6;--s:#777b694f;
+  --dial-top:#fffcf0;--dial-middle:#eeece0;--dial-low:#d2d2c5;
+  --dial-pressed:#dadbd1;--dial-rim:#fffdf6;--dial-edge:#c2c5ba;
+  --dial-shadow:#71807366;--dial-ink:#444e4d;
+}
+[data-theme="dark"][data-island="03-folio"] .dock {
+  --folio-face-hi:#42494d;--folio-face-mid:#353c40;--folio-face-low:#2a3135;
+  /* Warm graphite side plane: preserve the turning facet at left, but
+     restore reflected light along the low/right end of the existing casting.
+     No new contour, outline or green cast; face and dial stay unchanged. */
+  --folio-leaf-hi:#5b5652;--folio-leaf-mid:#524d49;--folio-leaf-low:#494441;
+  --folio-turn-hi:#716b65;--folio-turn-mid:#57524d;--folio-turn-low:#39383b;
+  --folio-sheen:#596266;--s:#0c121676;
+  --dial-top:#535c5e;--dial-middle:#444e50;--dial-low:#303b3e;
+  --dial-pressed:#344044;--dial-rim:#737f7d;--dial-edge:#253034;
+  --dial-shadow:#111a1eb8;--dial-ink:#e1e9e1;
+}
+[data-island="03-folio"] .brand {transform:translateY(-3px)}
+[data-island="03-folio"] #theme {
+  transform:translateY(3px);
+  padding:0;place-items:center;place-content:center;
+  color:var(--dial-ink);-webkit-tap-highlight-color:transparent;
+}
+[data-island="03-folio"] #theme::before {
+  inset:6px;
+  background:linear-gradient(150deg,var(--dial-top),var(--dial-middle) 56%,var(--dial-low));
+  box-shadow:inset 0 1px 1px var(--dial-rim),inset 0 -1px 2px var(--dial-edge),
+             0 2px 2px -1px var(--dial-shadow),0 3px 4px -2px var(--dial-shadow);
+}
+[data-island="03-folio"] #theme > svg {
+  align-self:center;justify-self:center;grid-area:1 / 1;
+  width:18px;height:18px;stroke:currentColor;
+}
+[data-island="03-folio"] #theme > .theme-moon {
+  transform:translate(.65px,-.5px);
+}
+[data-island="03-folio"] #theme:active::before {
+  background:var(--dial-pressed);
+  box-shadow:inset 0 1.5px 3px var(--dial-shadow),inset 0 -1px 1px var(--dial-rim);
+  transform:translateY(1px) scale(.96);
+}
+[data-island="03-folio"] #theme:active > svg {translate:0 .65px}
+@media (prefers-contrast:more) {
+  [data-island="03-folio"] #theme::before {outline:1px solid currentColor}
+}
