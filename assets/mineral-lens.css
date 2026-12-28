@@ -1,0 +1,178 @@
+@font-face{font-family:Exo;src:url(./fonts/exo2-variable.ttf) format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:PlexMono;src:url(./fonts/ibm-plex-mono-medium.ttf) format('truetype');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:Plex;src:url(./fonts/ibm-plex-sans-regular.ttf) format('truetype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Plex;src:url(./fonts/ibm-plex-sans-bold.ttf) format('truetype');font-weight:700;font-style:normal;font-display:swap}
+:root{--plane:#e8e9e7;--top:#f5f5f2;--across:#e9eae7;--down:#dbddda;--floor:#e0e2df;--hi:#ffffffde;--shadow:#8b918f74;--text:#252c33;--sub:#4f595c;--accent:#96450d;--stroke:#afb5b3;--cut:inset 3px 4px 7px -2px #959c9a77,inset -3px -3px 5px #fcfcfac9;--lift:-4px -4px 9px #ffffffbd,5px 6px 10px -4px #9a9e9b9e,inset 1px 1px 1px #ffffffaa,inset -1px -1px 2px #a7aaa549;color-scheme:light}
+:root.dark{--plane:#2d3136;--top:#3d4246;--across:#30353a;--down:#292d31;--floor:#292d32;--hi:#71777c77;--shadow:#101216aa;--text:#f4f2eb;--sub:#c2c6c8;--accent:#ffb476;--stroke:#697176;--cut:inset 3px 4px 7px -2px #111417b5,inset -3px -3px 5px #545a5e66;--lift:-4px -4px 9px #51575c6b,5px 6px 10px -4px #121519db,inset 1px 1px 1px #757b804d,inset -1px -1px 2px #12141688;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0}
+body{background:linear-gradient(125deg,var(--across),var(--plane) 58%,var(--down));font-family:Plex,sans-serif;color:var(--text);font-size:15px;-webkit-text-size-adjust:100%}
+.shell{width:min(100%,420px);margin:0 auto;padding:16px 18px 16px}
+.dock{display:flex;align-items:center;justify-content:space-between;padding:0 5px 0 15px;min-height:46px;border-radius:17px 23px 23px 17px;background:linear-gradient(132deg,var(--top),var(--across) 85%);box-shadow:var(--lift);position:relative;isolation:isolate}
+.brand{display:flex;align-items:baseline;gap:4px;font:600 19px Exo,sans-serif;letter-spacing:-.8px}
+.brand svg{width:21px;height:21px;align-self:center;margin-right:4px;fill:none;stroke:currentColor}
+.brand span{font-size:14px;font-weight:400;letter-spacing:0}
+.brand strong{font-weight:700}
+button{cursor:pointer;color:var(--text);border:0;background:transparent;width:44px;height:44px;display:grid;place-content:center;position:relative;isolation:isolate}
+button:before{content:'';position:absolute;inset:5px;border-radius:50%;background:linear-gradient(135deg,var(--top),var(--down));box-shadow:var(--lift);z-index:-1}
+button:active:before{box-shadow:var(--cut)}
+button svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-radius:10px}
+#theme svg+svg{display:none}
+.dark #theme svg:first-child{display:none}
+.dark #theme svg+svg{display:block}
+.hero{margin:15px 0 17px}
+.hero-head,.hero-head *{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.well{padding:0 11px 18px;position:relative;isolation:isolate;background:none}
+.well:before,.well:after{content:'';position:absolute;pointer-events:none;z-index:-2}
+.well:before{left:0;right:0;bottom:0;height:41px;background:linear-gradient(169deg,var(--top) 15%,var(--across) 55%,var(--down));border-radius:28px 28px 20px 20px / 16px 16px 12px 12px;box-shadow:var(--lift)}
+.well:after{inset:auto 11px 15px;height:15px;background:var(--floor);box-shadow:var(--cut);border-radius:50%/70%}
+.readout{position:relative;display:flex;align-items:end;justify-content:center;gap:2px;height:112px;padding:0 2px}
+.socket{position:relative;display:block;flex:0 1 46px;min-width:0}
+.socket-mini{flex-basis:28px}
+.socket svg{display:block;width:100%;height:auto;position:relative;z-index:1;filter:drop-shadow(1px 2px 1px #25160d30)}
+.socket:after{content:'';position:absolute;left:-4%;right:-4%;bottom:-2px;height:8px;border-radius:50%;background:radial-gradient(ellipse,#38312a 46%,#766e62 57%,#c8c4b7 69%,#767978 75%,#cdccc5 84%);box-shadow:1px 2px 3px #211c172f}
+.unit,.comma{font:500 20px Exo,sans-serif;color:var(--sub);z-index:2}
+.unit{margin-bottom:7px;font-size:15px}
+.comma{width:5px}
+.numeric{font-family:PlexMono,monospace;font-size:clamp(16px,6vw,26px);margin:auto;color:var(--text)}
+.instrument-indicators{display:grid;grid-template-columns:1.1fr 1.1fr .78fr;gap:10px;margin:0;padding:14px 2px 0}
+.instrument-indicators>svg{display:none}
+.indicator{min-width:0;border-radius:13px;box-shadow:var(--cut);background:linear-gradient(150deg,var(--floor),var(--across) 80%);padding:9px 7px 8px;position:relative;text-align:center}
+.indicator dt{font:500 10.5px Plex,sans-serif;line-height:1.2;color:var(--sub)}
+.indicator dd{margin:3px 0 0;white-space:nowrap;font:500 clamp(10px,3.5vw,14px) PlexMono,monospace;letter-spacing:-.65px}
+.indicator:nth-last-child(1){border-radius:13px 18px 18px 13px}
+.inputs,.scale{position:relative;margin:0;background:linear-gradient(135deg,var(--top),var(--across) 42%,var(--plane) 85%);box-shadow:var(--lift)}
+.inputs{border-radius:30px 13px 28px 13px;padding:9px 15px 16px}
+.form-head,.scale-head{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.form-head{margin-bottom:4px;height:38px}
+h2{font:600 17px Exo,sans-serif;letter-spacing:-.4px;margin:0}
+#clear:before{inset:8px;background:none;box-shadow:none}
+#clear svg{width:16px;height:16px;color:var(--sub)}
+.fields{display:grid;grid-template-columns:1.2fr 1fr;gap:9px 13px}
+.fields label{font:500 11px Plex,sans-serif;color:var(--sub);min-width:0;display:block}
+.input-row{display:flex;align-items:center;position:relative;border-radius:13px;background:var(--plane);box-shadow:var(--cut);padding:0 11px;margin-top:4px}
+.input-row input{padding:0;min-width:0;width:100%;height:44px;border:0;appearance:none;background:none;color:var(--text);font:500 17px PlexMono,monospace;letter-spacing:-.9px}
+.field-unit{font:500 12px PlexMono,monospace;padding-left:2px;color:var(--sub)}
+.err:not(:empty){font-size:10px;color:var(--accent)}
+.err:empty{display:none}
+.scale{margin-top:18px;border-radius:14px 29px 15px 26px;padding:15px 13px 12px}
+.scale-head{align-items:baseline}
+.scale-head span{font:400 10px Plex,sans-serif;color:var(--sub);white-space:nowrap}
+.lenses{margin:12px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lenses li{min-width:0;display:flex;align-items:center;flex-direction:column;justify-content:center;position:relative;gap:3px;padding:5px 0 6px;border-radius:14px;background:linear-gradient(133deg,var(--top),var(--across),var(--down));box-shadow:var(--lift)}
+.lens{width:35px;height:35px;border-radius:50%;box-shadow:var(--cut)}
+.threshold{font:500 10px Plex,sans-serif;color:var(--sub)}
+.lenses li[data-active=true]{box-shadow:var(--cut);background:var(--floor)}
+.lenses li[data-active=true] .threshold{color:var(--accent)}
+.summary{margin:12px 0 0;display:flex;justify-content:space-between;padding:7px 4px 0;color:var(--sub);font:500 10px Plex,sans-serif}
+.summary b{font:500 11px PlexMono,monospace;color:var(--text);margin-left:1px}
+.summary span:last-child b{color:var(--accent)}
+.empty .socket{opacity:.58}
+@media(max-width:345px){.shell{padding-inline:13px}
+.instrument-indicators{gap:6px}
+.indicator dd{font-size:10.8px}
+.fields{gap:7px 10px}
+.inputs{padding-inline:13px}
+.well{padding-inline:8px}
+.readout{height:99px}}
+
+/* Second pass after phone-size review: one milled pocket holds six ceramic pads. */
+.lenses{padding:9px 8px 10px;gap:8px 9px;border-radius:17px;background:var(--floor);box-shadow:var(--cut)}
+.lenses li{box-shadow:inset 1px 1px 1px var(--hi),2px 3px 4px -1px var(--shadow),-1px -1px 4px var(--hi);padding:6px 0 7px;border-radius:11px}
+.lenses li[data-active=true]{box-shadow:inset 1px 2px 4px var(--shadow),0 1px 0 var(--hi)}
+.threshold{font-size:11px}
+.comma{color:var(--text);padding-bottom:3px;font-weight:700;width:8px}
+.instrument-indicators{gap:8px}
+.indicator dt{font-size:11px}
+.well:after{height:12px;inset:auto 11px 13px;background:linear-gradient(165deg,var(--down),var(--across) 50%,var(--floor));box-shadow:inset 0 3px 5px var(--shadow),0 1px 1px var(--hi)}
+/* Mineral Lens Refined, candidate 35 — Nixie optics nested in a single sculpted pebble. */
+:root{--plane:#deddd9;--top:#f0efeb;--across:#e4e3de;--down:#d1d0cb;--floor:#d5d5d0;--hi:#fffefaac;--shadow:#7e817c75;--text:#252b2b;--sub:#505553;--accent:#8f410b;--stroke:#8e9189;--cut:inset 3px 5px 9px -1px #898b8278,inset -4px -4px 6px #ffffffa6;--lift:-4px -5px 8px #fffefaa2,7px 9px 11px -5px #8587816f,inset 1px 1px 1px #fffefac5,inset -1px -1px 2px #8b8f853d;--hero-top:#f5f2eb;--hero-mid:#d9d9d2;--hero-bottom:#b9bfb7;--well-top:#a6aba3;--well-bottom:#c4c9c2;--rail-bg:#bfc4bb;--rail-hi:#eff2e9;--rail-low:#9ca399}
+:root.dark{--plane:#23272b;--top:#393e42;--across:#2e3438;--down:#202529;--floor:#262b2e;--hi:#7c818562;--shadow:#101315b0;--text:#f5f3ec;--sub:#c1c7c5;--accent:#fbb67b;--stroke:#808987;--cut:inset 3px 5px 8px -1px #0c1114b5,inset -4px -3px 6px #545b5f42;--lift:-4px -5px 9px #4c52574d,7px 9px 11px -5px #111619bf,inset 1px 1px 1px #88919457,inset -1px -1px 2px #0d111443;--hero-top:#484e4d;--hero-mid:#343a3b;--hero-bottom:#252a2b;--well-top:#151919;--well-bottom:#282d2c;--rail-bg:#282e30;--rail-hi:#656e6b;--rail-low:#1b2121}
+body{background:radial-gradient(ellipse at -15% -15%,var(--top),transparent 55%),linear-gradient(140deg,var(--plane),var(--down))}
+.shell{padding:14px 15px 18px}
+.dock{margin:0 12px 0 0;min-height:44px;border-radius:27px 22px 27px 22px;background:linear-gradient(130deg,var(--top),var(--across) 52%,var(--down));box-shadow:0 3px 8px -3px var(--shadow),inset 0 1px 0 var(--hi);padding:0 5px 0 16px}
+.brand{letter-spacing:-.8px}
+#theme:before{inset:8px;border-radius:60% 40% 53% 45%;background:linear-gradient(140deg,var(--top),var(--down));box-shadow:var(--lift)}
+.hero{margin:18px 0 14px;padding:7px 8px 14px;isolation:isolate;position:relative;border-radius:44px 21px 44px 25px;background:linear-gradient(160deg,var(--hero-top) 1%,var(--hero-mid) 47%,var(--hero-bottom) 83%);box-shadow:var(--lift)}
+.hero:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(ellipse at -4% 5%,var(--hi),transparent 44%),linear-gradient(170deg,transparent 65%,var(--hero-top) 100%);opacity:.45;pointer-events:none}
+.well{padding:0 6px 13px;isolation:isolate}
+.well:before{left:1px;right:1px;bottom:0;height:53px;border-radius:64px 24px 54px 30px / 31px 19px 20px 21px;background:linear-gradient(167deg,var(--hero-top) 5%,var(--well-top) 44%,var(--well-bottom) 72%,var(--hero-mid) 86%);box-shadow:inset 2px 3px 7px var(--shadow),0 1px 0 var(--hi)}
+.well:after{inset:auto 5px 8px;z-index:-1;height:14px;border-radius:60% 40% 60% 40% / 52%;background:linear-gradient(to bottom,var(--well-top),var(--well-bottom));box-shadow:inset 2px 3px 5px var(--shadow),0 1px 2px var(--hi)}
+.readout{height:106px;gap:2px;padding:0}
+.socket{flex-basis:46px}
+.instrument-indicators{grid-template-columns:1.06fr 1.06fr .66fr;padding:10px 2px 0;gap:6px}
+.indicator{background:linear-gradient(135deg,var(--hero-mid),var(--hero-top));box-shadow:inset 2px 4px 5px -2px var(--shadow),inset -2px -2px 4px var(--hi);border-radius:19px 10px 12px 17px;padding:8px 5px}
+.indicator:nth-last-child(1){border-radius:11px 17px 28px 12px}
+.indicator dt{font-size:10.5px}
+.indicator dd{font-size:clamp(10px,3.35vw,13px)}
+.inputs{padding:7px 13px 14px;border-radius:24px 44px 20px 34px;background:linear-gradient(160deg,var(--top),var(--across) 48%,var(--down));box-shadow:var(--lift)}
+.form-head{height:40px;margin:0 4px 5px}
+#clear:before{inset:7px;border-radius:50%;box-shadow:var(--cut);background:var(--plane);opacity:.8}
+#clear svg{width:15px;height:15px}
+.fields{padding:9px 9px 10px;gap:10px 13px;border-radius:24px 24px 12px 25px;background:var(--floor);box-shadow:var(--cut)}
+.fields label{font-size:11px;line-height:1.15;padding:0}
+.input-row{border-radius:13px 18px 13px 15px;background:linear-gradient(135deg,var(--top),var(--across) 62%,var(--down));box-shadow:var(--lift);margin-top:5px;padding:0 9px}
+.input-row:focus-within{box-shadow:var(--cut)}
+.input-row input{font-size:17px}
+.scale{margin-top:16px;background:none;box-shadow:none;padding:0 5px 0}
+.scale-head{padding-inline:4px;margin-bottom:7px}
+.lenses{padding:5px 8px 6px;margin:0;gap:7px 7px;background:none;box-shadow:none;position:relative;isolation:isolate}
+.lenses:before,.lenses:after{content:'';position:absolute;left:0;right:0;z-index:-1;height:calc(50% - 1px);background:linear-gradient(160deg,var(--rail-hi),var(--rail-bg) 50%,var(--rail-low));border-radius:32px 17px 29px 21px / 23px 16px 23px 17px;box-shadow:var(--lift);pointer-events:none}
+.lenses:before{top:0}
+.lenses:after{bottom:0;left:8px;right:0;border-radius:18px 33px 16px 28px}
+.lenses li{border-radius:24px;box-shadow:none;background:transparent;padding:2px 1px 4px;gap:1px}
+.lenses li[data-active=true]{box-shadow:none;background:none}
+.lens{width:41px;height:41px;padding:3px;background:linear-gradient(140deg,var(--top),var(--floor));box-shadow:var(--cut);overflow:visible;filter:drop-shadow(1px 2px 1px var(--shadow))}
+.lenses li[data-active=true] .lens{background:linear-gradient(140deg,#b8783e,var(--rail-bg));box-shadow:var(--cut)}
+.threshold{font:500 10px Plex,sans-serif;color:var(--text)}
+.lenses li[data-active=true] .threshold{color:var(--accent);font-weight:600}
+.summary{margin-top:11px;padding:10px 11px 10px;background:linear-gradient(145deg,var(--top),var(--across));border-radius:18px 12px 22px 12px;box-shadow:inset 0 1px 0 var(--hi),0 3px 5px var(--shadow);font-size:11px}
+@media(max-width:345px){.shell{padding-inline:12px}
+.hero{padding-inline:5px}
+.readout{height:96px}
+.inputs{padding-inline:10px}
+.fields{gap:8px 10px}
+.indicator dd{font-size:10.5px}
+.indicator dt{font-size:9.5px}
+.instrument-indicators{gap:5px}
+.well{padding-left:4px;padding-right:4px}}
+/* Eye QA: cents sit in two miniature lamps; light neutral mineral rather than green. */
+:root{--hero-top:#f6f3ec;--hero-mid:#dddcd5;--hero-bottom:#c2c1b9;--well-top:#a5a7a1;--well-bottom:#d1d1ca;--rail-bg:#c8c8c2;--rail-hi:#f4f2eb;--rail-low:#a8aaa3}
+:root.dark{--hero-top:#484e4d;--hero-mid:#343a3b;--hero-bottom:#252a2b;--well-top:#151919;--well-bottom:#282d2c;--rail-bg:#282e30;--rail-hi:#656e6b;--rail-low:#1b2121}
+.socket-mini{flex-basis:28px}
+.readout{gap:3px}
+.lenses li[data-active=true] .lens{box-shadow:var(--cut),0 1px 4px #ecad6a2c}
+/* Mineral Lens Refined / 38 — compact lens bezels and coherent wire-cathode numerals. */
+.scale{margin-top:17px;padding:0 7px 4px;background:transparent;box-shadow:none;border-radius:0}
+.scale-head{padding-inline:3px;margin-bottom:8px}
+.lenses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:1px 0;gap:9px 4px;list-style:none;box-shadow:none;background:transparent}
+.lenses::before,.lenses::after{display:none!important}
+.lenses li:nth-child(n){position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;padding:4px 0 0;gap:0;border-radius:0;box-shadow:none;background:none}
+.lenses li::before{content:'';position:absolute;z-index:-1;top:0;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;background:linear-gradient(142deg,var(--top) 3%,var(--hero-mid) 52%,var(--hero-bottom) 88%);box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi),inset -1px -1px 1px var(--shadow)}
+.lens,.lenses li[data-active=true] .lens{width:60px;height:60px;padding:1px;box-shadow:none;background:none;filter:drop-shadow(1px 2px 1.5px #11171c60)}
+.lenses li[data-active=true]::before{box-shadow:-2px -2px 4px var(--hi),2px 4px 7px -1px var(--shadow),inset 1px 1px 1px var(--hi),0 0 6px #e6a46734}
+.threshold{margin-top:10px;line-height:1;font-size:11px;color:var(--sub);font-weight:500}
+.lenses li[data-active=true] .threshold{font-weight:600;color:var(--accent)}
+/* Real native editable inputs — no SVG overlays. Symbols fall back to PlexMono. */
+.input-row input,.indicator dd,.numeric,.field-unit,.unit,.comma{
+ font-family:NixieWire,PlexMono,monospace;font-weight:400;letter-spacing:.012em;font-variant-numeric:tabular-nums;
+}
+.input-row input{font-size:19px;caret-color:var(--accent)}
+.indicator dd{font-size:clamp(12px,3.8vw,14.25px);line-height:1.24;white-space:normal;overflow-wrap:anywhere;color:var(--text)}
+.indicator dd.long{font-size:9.5px}
+.field-unit{font-size:12px}
+.unit,.comma{font-size:15px}
+@media(max-width:345px){.indicator dd{font-size:12px}
+.indicator dd.long{font-size:9px}
+.input-row input{font-size:18px}
+.scale{padding-inline:4px}
+.lenses{row-gap:7px}
+.lenses li::before{width:60px;height:60px}
+.lens,.lenses li[data-active=true] .lens{width:52px;height:52px}
+.threshold{margin-top:9px}}
+@font-face{font-family:NixieWire;src:url(./fonts/nixie-wire.ttf) format('truetype');font-weight:400;font-display:block;}/* Keep the original lamp stand's separators; boost only etched readout typography. */
+.unit,.comma{font-family:Exo,sans-serif;font-variant-numeric:normal;letter-spacing:normal}
+.unit{font-size:15px;font-weight:500}
+.comma{font-size:20px;font-weight:700}
+.input-row input,.indicator dd{font-weight:400;-webkit-text-stroke:.1px currentColor}
